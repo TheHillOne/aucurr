@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAUUSD Trading Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f12;--bg2:#13161b;--bg3:#1a1e25;--bg4:#21262f;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--gold:#c9a84c;--gold-dim:rgba(201,168,76,0.12);--text:#e2e4e8;--text2:#8b8f99;--text3:#555a66;--green:#3dba7e;--green-bg:rgba(61,186,126,0.1);--red:#e05c5c;--red-bg:rgba(224,92,92,0.1);--blue:#5b9cf6;--blue-bg:rgba(91,156,246,0.1);--amber:#e8a03a;--amber-bg:rgba(232,160,58,0.1);--purple:#a78bfa;--radius:8px;--font:"IBM Plex Sans",sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6;min-height:100vh}
+.shell{max-width:860px;margin:0 auto;padding:32px 20px 60px}
+header{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.title-block h1{font-size:22px;font-weight:500;letter-spacing:-.3px}
+.title-block p{font-size:13px;color:var(--text2);margin-top:4px}
+.gold-tag{display:inline-block;background:var(--gold-dim);color:var(--gold);border:1px solid rgba(201,168,76,.25);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:4px;letter-spacing:.5px;margin-top:8px}
+.reset-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);font-family:var(--font);font-size:12px;padding:6px 14px;border-radius:var(--radius);cursor:pointer;transition:all .15s;white-space:nowrap}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--gold)}
+.stat-l{font-size:11px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.progress-wrap{margin-top:16px;background:var(--bg3);border-radius:4px;height:4px;overflow:hidden}
+.progress-fill{height:4px;background:var(--gold);border-radius:4px;transition:width .5s ease}
+.dep-note{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:10px 14px;font-size:12px;color:var(--text2);margin-bottom:24px;line-height:1.7}
+.dep-note b{color:var(--text);font-weight:500}
+.pillar{margin-bottom:20px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.pillar-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;user-select:none;transition:background .15s}
+.pillar-header:hover{filter:brightness(1.06)}
+.pillar-title{font-size:13px;font-weight:500}
+.pillar-meta{display:flex;align-items:center;gap:10px}
+.pillar-progress{font-family:var(--mono);font-size:11px;opacity:.7}
+.chevron{width:14px;height:14px;transition:transform .2s;opacity:.5}
+.pillar.open .chevron{transform:rotate(180deg)}
+.p1 .pillar-header{background:rgba(224,92,92,.08)}.p1 .pillar-title{color:#f08080}
+.p2 .pillar-header{background:rgba(232,160,58,.08)}.p2 .pillar-title{color:var(--amber)}
+.p3 .pillar-header{background:rgba(91,156,246,.08)}.p3 .pillar-title{color:var(--blue)}
+.p4 .pillar-header{background:rgba(167,139,250,.08)}.p4 .pillar-title{color:var(--purple)}
+.p5 .pillar-header{background:rgba(255,255,255,.03)}.p5 .pillar-title{color:var(--text2)}
+.p6 .pillar-header{background:rgba(201,168,76,.06)}.p6 .pillar-title{color:var(--gold)}
+.why-box{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 16px;font-size:12px;color:var(--text2);line-height:1.7}
+.why-box b,.why-box .formula{color:var(--text);font-weight:500}
+.formula{font-family:var(--mono);font-size:11px;background:var(--bg3);border:1px solid var(--border2);padding:2px 7px;border-radius:4px;color:var(--gold)}
+.lessons{display:flex;flex-direction:column}
+.lesson{display:flex;flex-direction:column;border-bottom:1px solid var(--border);transition:background .12s}
+.lesson:last-child{border-bottom:none}
+.lesson.unlocked:hover .lesson-top{background:var(--bg3)}
+.lesson.locked{cursor:default}
+.lesson-top{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;cursor:pointer}
+.lesson.locked .lesson-top{cursor:default}
+.lesson-num{font-family:var(--mono);font-size:11px;color:var(--text3);min-width:28px;padding-top:1px}
+.lesson-body{flex:1}
+.lesson-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.4}
+.lesson.locked .lesson-title{color:var(--text3)}
+.lesson-sub{font-size:11px;color:var(--text2);margin-top:3px;line-height:1.5}
+.lesson.locked .lesson-sub{color:var(--text3)}
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:500;font-family:var(--mono);padding:3px 8px;border-radius:4px;white-space:nowrap;letter-spacing:.3px}
+.badge-done{background:var(--green-bg);color:var(--green)}
+.badge-next{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(91,156,246,.3)}
+.badge-pending{background:var(--amber-bg);color:var(--amber)}
+.badge-locked{background:var(--bg3);color:var(--text3)}
+.lesson-detail{display:none;background:var(--bg3);border-top:1px solid var(--border);padding:14px 16px 16px 56px}
+.lesson.open .lesson-detail{display:block}
+.lesson-detail p{font-size:12px;color:var(--text2);line-height:1.8;margin-bottom:10px}
+.lesson-detail b{color:var(--text);font-weight:500}
+.lesson-detail .formula{display:inline-block}
+.concepts{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.concept-tag{font-size:11px;font-family:var(--mono);background:var(--bg4);border:1px solid var(--border2);color:var(--text2);padding:3px 8px;border-radius:4px}
+.action-row{margin-top:14px;display:flex;gap:10px;align-items:center}
+.btn-complete{background:var(--green-bg);border:1px solid rgba(61,186,126,.3);color:var(--green);font-family:var(--font);font-size:12px;font-weight:500;padding:7px 16px;border-radius:var(--radius);cursor:pointer}
+.btn-complete:hover{background:rgba(61,186,126,.22)}
+.btn-undo{background:transparent;border:1px solid var(--border2);color:var(--text2);font-family:var(--font);font-size:12px;padding:7px 16px;border-radius:var(--radius);cursor:pointer}
+.btn-undo:hover{border-color:var(--red);color:var(--red)}
+.locked-msg{font-size:11px;color:var(--text3);font-style:italic}
+.chart-outer{margin:14px 0 4px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.chart-tabs{display:flex;border-bottom:1px solid var(--border)}
+.ctab{padding:7px 14px;font-size:11px;font-family:var(--mono);color:var(--text3);cursor:pointer;border-right:1px solid var(--border);transition:all .12s;background:transparent;user-select:none}
+.ctab:hover{color:var(--text2)}
+.ctab.on{background:var(--bg3);color:var(--text)}
+.chart-svg{padding:10px 12px 4px}
+.chart-cap{font-size:11px;color:var(--text3);padding:4px 12px 10px;line-height:1.6;font-style:italic}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center;line-height:1.8}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.lesson-detail{padding-left:16px}}
+
+/* Glossary */
+.gloss-section{margin-bottom:20px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.gloss-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;cursor:pointer;background:rgba(255,255,255,0.02);user-select:none;transition:background .15s}
+.gloss-header:hover{background:rgba(255,255,255,0.04)}
+.gloss-header-left{display:flex;align-items:center;gap:10px}
+.gloss-title{font-size:13px;font-weight:500;color:var(--gold)}
+.gloss-count{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.gloss-body{display:none;border-top:1px solid var(--border)}
+.gloss-body.open{display:block}
+.gsearch-wrap{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.gsearch{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:var(--font);font-size:13px;padding:7px 12px;outline:none;transition:border .15s}
+.gsearch:focus{border-color:var(--gold)}
+.gsearch::placeholder{color:var(--text3)}
+.gsearch-count{font-family:var(--mono);font-size:11px;color:var(--text3);white-space:nowrap;min-width:60px;text-align:right}
+.gcat-block{border-bottom:1px solid var(--border)}
+.gcat-block:last-child{border-bottom:none}
+.gcat-label{padding:8px 14px 6px;font-size:11px;font-weight:500;font-family:var(--mono);letter-spacing:.5px;text-transform:uppercase;background:var(--bg2)}
+.gterm-row{border-top:1px solid var(--border);transition:background .1s}
+.gterm-row.hidden{display:none}
+.gterm-top{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;user-select:none}
+.gterm-top:hover{background:var(--bg3)}
+.gterm-name{font-size:13px;font-weight:500;color:var(--text);flex:1;line-height:1.4}
+.gterm-chevron{width:12px;height:12px;opacity:.4;transition:transform .18s;flex-shrink:0}
+.gterm-row.open .gterm-chevron{transform:rotate(180deg)}
+.gterm-def{display:none;padding:8px 14px 12px 14px;font-size:12px;color:var(--text2);line-height:1.8;border-top:1px solid var(--border);background:var(--bg3)}
+.gterm-row.open .gterm-def{display:block}
+.gno-results{padding:24px;text-align:center;font-size:12px;color:var(--text3);display:none}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="header-top">
+    <div class="title-block">
+      <h1>XAUUSD Trading Curriculum</h1>
+      <p>A structured, dependency-ordered path from psychology to live trading</p>
+      <span class="gold-tag">XAU/USD &middot; 23 LESSONS &middot; 5 PILLARS &middot; VISUAL CHARTS</span>
+    </div>
+    <button class="reset-btn" id="reset-btn">Reset progress</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="s-done">0</div><div class="stat-l">Completed</div></div>
+    <div class="stat"><div class="stat-n" id="s-total">23</div><div class="stat-l">Total</div></div>
+    <div class="stat"><div class="stat-n" id="s-pct">0%</div><div class="stat-l">Progress</div></div>
+    <div class="stat"><div class="stat-n" id="s-next">1.1</div><div class="stat-l">Next up</div></div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
+</header>
+<div class="dep-note"><b>Dependency rule:</b> Each lesson unlocks only after completing the one before it. Lessons tagged <span style="font-family:var(--mono);font-size:10px;color:var(--gold);background:var(--gold-dim);border:1px solid rgba(201,168,76,.25);padding:1px 5px;border-radius:3px">CHART</span> include an interactive visual that loads when you open the lesson.</div>
+<div id="glossary"></div>
+<div id="curriculum"></div>
+<footer>Built for your XAUUSD re-education journey &middot; Progress saved in your browser &middot; Not financial advice</footer>
+</div>
+<script>
+// ─── SVG helpers ───────────────────────────────────────────────────
+const NS = 'http://www.w3.org/2000/svg';
+const GRN = '#3dba7e', RED = '#e05c5c', BLU = '#5b9cf6', GLD = '#c9a84c';
+
+function se(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function st(x, y, s, sz, fw, fc, ta) {
+  const t = se('text', { x, y, 'text-anchor': ta || 'middle', 'dominant-baseline': 'central',
+    'font-family': 'IBM Plex Mono,monospace', 'font-size': sz || 11, 'font-weight': fw || 400, 'fill': fc || '#8b8f99' });
+  t.textContent = String(s); return t;
+}
+function mkSvg(w, h) { return se('svg', { width: '100%', viewBox: `0 0 ${w} ${h}`, xmlns: NS }); }
+
+function pyFn(yt, yb) { return p => yb - (p / 100) * (yb - yt); }
+function cxFn(x0, sl) { return i => x0 + i * sl + sl / 2; }
+
+function drawGrid(svg, x0, x1, yt, yb) {
+  [20, 40, 60, 80].forEach(g => {
+    const y = pyFn(yt, yb)(g);
+    svg.appendChild(se('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: 'rgba(255,255,255,0.05)', 'stroke-width': '0.5' }));
+    svg.appendChild(st(x0 - 5, y, g, 9, 400, '#555a66', 'end'));
+  });
+}
+
+function drawCandles(svg, candles, x0, yt, yb, sl, bw) {
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  candles.forEach((c, i) => {
+    const [o, h, l, cl] = c, col = cl >= o ? GRN : RED;
+    const x = cx(i);
+    const bT = Math.min(py(o), py(cl)), bH = Math.max(Math.abs(py(o) - py(cl)), 2);
+    svg.appendChild(se('line', { x1: x, y1: py(h), x2: x, y2: py(l), stroke: col, 'stroke-width': '1.4' }));
+    svg.appendChild(se('rect', { x: x - bw / 2, y: bT, width: bw, height: bH, fill: col, rx: '1' }));
+  });
+}
+
+function hline(svg, p, x0, x1, yt, yb, col, dash, label, side) {
+  const y = pyFn(yt, yb)(p);
+  svg.appendChild(se('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: col, 'stroke-width': '1', 'stroke-dasharray': dash || 'none' }));
+  if (label) {
+    const lx = side === 'left' ? x0 + 3 : x1 - 3;
+    const ta = side === 'left' ? 'start' : 'end';
+    const lt = st(lx, y - 7, label, 9, 500, col, ta);
+    lt.setAttribute('dominant-baseline', 'auto');
+    svg.appendChild(lt);
+  }
+}
+
+function drawZone(svg, p1, p2, x0, x1, yt, yb, col) {
+  const py = pyFn(yt, yb);
+  const top = py(Math.max(p1, p2)), bot = py(Math.min(p1, p2));
+  svg.appendChild(se('rect', { x: x0, y: top, width: x1 - x0, height: bot - top, fill: col }));
+}
+
+function drawZigzag(svg, pts, x0, yt, yb, sl, col) {
+  if (pts.length < 2) return;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  for (let i = 0; i < pts.length - 1; i++) {
+    svg.appendChild(se('line', { x1: cx(pts[i][0]), y1: py(pts[i][1]), x2: cx(pts[i+1][0]), y2: py(pts[i+1][1]), stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round' }));
+  }
+}
+
+function swingDot(svg, ci, p, label, above, col, x0, yt, yb, sl) {
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const x = cx(ci), y = py(p), off = above ? -16 : 16;
+  svg.appendChild(se('circle', { cx: x, cy: y, r: '4', fill: '#0d0f12', stroke: col, 'stroke-width': '1.8' }));
+  svg.appendChild(st(x, y + off, label, 10, 500, col));
+}
+
+function addArrow(svg, col) {
+  let defs = svg.querySelector('defs');
+  if (!defs) { defs = se('defs', {}); svg.insertBefore(defs, svg.firstChild); }
+  const id = 'ar' + col.replace(/[^a-z0-9]/gi, '');
+  if (svg.querySelector('#' + id)) return id;
+  const mk = se('marker', { id, viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '5', markerHeight: '5', orient: 'auto-start-reverse' });
+  mk.appendChild(se('path', { d: 'M2 1L8 5L2 9', fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  defs.appendChild(mk); return id;
+}
+
+function drawArrow(svg, x1, y1, x2, y2, col) {
+  const id = addArrow(svg, col);
+  svg.appendChild(se('line', { x1, y1, x2, y2, stroke: col, 'stroke-width': '2', 'marker-end': `url(#${id})` }));
+}
+
+// ─── Tabbed chart renderer ─────────────────────────────────────────
+// Each entry: { label, draw(svgWrap, capEl) }
+const _CT = {}; // chart registry
+
+function renderTabChart(container, uid, tabDefs) {
+  container.innerHTML = '';
+  const outer = document.createElement('div');
+  outer.className = 'chart-outer';
+
+  const tabBar = document.createElement('div');
+  tabBar.className = 'chart-tabs';
+  tabDefs.forEach((td, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'ctab' + (i === 0 ? ' on' : '');
+    btn.textContent = td.label;
+    btn.addEventListener('click', () => switchTab(uid, i));
+    tabBar.appendChild(btn);
+  });
+  outer.appendChild(tabBar);
+
+  const svgWrap = document.createElement('div');
+  svgWrap.className = 'chart-svg';
+  outer.appendChild(svgWrap);
+
+  const capEl = document.createElement('div');
+  capEl.className = 'chart-cap';
+  outer.appendChild(capEl);
+
+  container.appendChild(outer);
+  _CT[uid] = { tabDefs, outer, svgWrap, capEl };
+  tabDefs[0].draw(svgWrap, capEl);
+}
+
+function renderSingleChart(container, uid, drawFn) {
+  renderTabChart(container, uid, [{ label: 'Chart', draw: drawFn }]);
+  // Hide single tab bar
+  const tb = container.querySelector('.chart-tabs');
+  if (tb) tb.style.display = 'none';
+}
+
+function switchTab(uid, idx) {
+  const entry = _CT[uid];
+  if (!entry) return;
+  entry.outer.querySelectorAll('.ctab').forEach((t, i) => t.classList.toggle('on', i === idx));
+  entry.svgWrap.innerHTML = '';
+  entry.capEl.textContent = '';
+  entry.tabDefs[idx].draw(entry.svgWrap, entry.capEl);
+}
+
+// ─── CHART DRAW FUNCTIONS ──────────────────────────────────────────
+
+// Helper: create and append svg to wrap, return [svg, py, cx]
+function initSvg(wrap, w, h, x0, yt, yb, sl) {
+  const svg = mkSvg(w, h);
+  drawGrid(svg, x0, w - 20, yt, yb);
+  wrap.appendChild(svg);
+  return [svg, pyFn(yt, yb), cxFn(x0, sl)];
+}
+
+// 1.1 Emotional cycle
+function drawEmotionalCycle(wrap, cap) {
+  const svg = mkSvg(560, 230);
+  const nodes = [
+    { x: 280, y: 36, label: 'Valid Setup', sub: 'Checklist passed', col: BLU },
+    { x: 478, y: 118, label: 'FEAR', sub: 'Hesitate / skip', col: RED },
+    { x: 400, y: 210, label: 'GREED', sub: 'Oversize / hold', col: '#e8a03a' },
+    { x: 160, y: 210, label: 'HOPE', sub: 'Move stop / hold', col: '#a78bfa' },
+    { x: 82, y: 118, label: 'REGRET', sub: 'Revenge trade', col: RED },
+  ];
+  const arcs = [
+    [0, 1, RED, 'skip entry'], [1, 2, '#e8a03a', 'enter late'],
+    [2, 3, '#a78bfa', 'hold loser'], [3, 4, RED, 'refuse cut'],
+    [4, 0, BLU, 'cycle repeats']
+  ];
+  arcs.forEach(([f, t, col, lbl]) => {
+    const fn = nodes[f], tn = nodes[t];
+    const mx = (fn.x + tn.x) / 2, my = (fn.y + tn.y) / 2;
+    const dx = tn.x - fn.x, dy = tn.y - fn.y;
+    svg.appendChild(se('path', { d: `M${fn.x} ${fn.y} Q${mx - dy * 0.22} ${my + dx * 0.22} ${tn.x} ${tn.y}`, fill: 'none', stroke: col, 'stroke-width': '1.5', 'stroke-dasharray': '5 3', opacity: '0.65' }));
+    svg.appendChild(st(mx - dy * 0.11, my + dx * 0.11, lbl, 9, 400, col));
+  });
+  nodes.forEach(n => {
+    svg.appendChild(se('circle', { cx: n.x, cy: n.y, r: '30', fill: 'rgba(13,15,18,0.9)', stroke: n.col, 'stroke-width': '1.5' }));
+    svg.appendChild(st(n.x, n.y - 7, n.label, 10, 500, n.col));
+    svg.appendChild(st(n.x, n.y + 7, n.sub, 8, 400, '#555a66'));
+  });
+  wrap.appendChild(svg);
+  cap.textContent = 'The emotional loop that repeats with every impulsive trade. A pre-trade checklist intercepts you at the "Valid Setup" node — before any emotion takes over.';
+}
+
+// 2.1 EV comparison
+function drawEV(wrap, cap) {
+  const svg = mkSvg(560, 200);
+  const base = 158;
+  svg.appendChild(se('line', { x1: 50, y1: base, x2: 510, y2: base, stroke: 'rgba(255,255,255,0.08)', 'stroke-width': '0.8' }));
+  svg.appendChild(st(280, base + 10, 'EV = 0 (break-even)', 9, 400, '#555a66'));
+  const scenarios = [
+    { label: '40% WR / 1:2 RRR', ev: '+$2.00 per trade', color: GRN, bh: 110, x: 90 },
+    { label: '60% WR / 1:0.5 RRR', ev: '-$1.00 per trade', color: RED, bh: -55, x: 310 }
+  ];
+  scenarios.forEach(sc => {
+    const by = sc.bh > 0 ? base - sc.bh : base;
+    const bh = Math.abs(sc.bh);
+    svg.appendChild(se('rect', { x: sc.x, y: by, width: 110, height: bh, fill: sc.color, opacity: '0.25', rx: '4' }));
+    svg.appendChild(se('rect', { x: sc.x, y: sc.bh > 0 ? by : base, width: 110, height: 3, fill: sc.color, rx: '1' }));
+    const ey = sc.bh > 0 ? by - 12 : base + 10;
+    const el = st(sc.x + 55, ey, sc.ev, 12, 500, sc.color);
+    if (sc.bh < 0) el.setAttribute('dominant-baseline', 'hanging');
+    else el.setAttribute('dominant-baseline', 'auto');
+    svg.appendChild(el);
+    svg.appendChild(st(sc.x + 55, 178, sc.label, 9, 400, '#8b8f99'));
+  });
+  wrap.appendChild(svg);
+  cap.textContent = 'A 40% win rate at 1:2 RRR earns +$2 EV per trade. A 60% win rate at 1:0.5 RRR loses -$1. Win rate alone is meaningless — EV is the only number that determines long-run outcome.';
+}
+
+// 2.3 RRR break-even
+function drawRRR(wrap, cap) {
+  const svg = mkSvg(540, 190);
+  const rrrs = [['1:1','50%',0.5],['1:1.5','40%',0.4],['1:2','33%',0.33],['1:3','25%',0.25],['1:4','20%',0.2],['1:5','17%',0.17]];
+  const bw = 60, gap = 14, sx = 36, maxH = 118, base = 152;
+  rrrs.forEach((r, i) => {
+    const x = sx + i * (bw + gap);
+    const bh = r[2] * maxH;
+    const col = r[2] > 0.4 ? RED : r[2] > 0.25 ? GLD : GRN;
+    svg.appendChild(se('rect', { x, y: base - bh, width: bw, height: bh, fill: col, opacity: '0.22', rx: '3' }));
+    svg.appendChild(se('rect', { x, y: base - bh, width: bw, height: 3, fill: col, rx: '1' }));
+    svg.appendChild(st(x + bw / 2, base - bh - 11, r[1], 11, 500, col));
+    svg.appendChild(st(x + bw / 2, base + 13, r[0], 10, 400, '#8b8f99'));
+  });
+  svg.appendChild(se('line', { x1: 28, y1: base, x2: 512, y2: base, stroke: 'rgba(255,255,255,0.07)', 'stroke-width': '0.8' }));
+  svg.appendChild(st(270, 174, 'Risk-Reward Ratio', 10, 400, '#555a66'));
+  wrap.appendChild(svg);
+  cap.textContent = 'Minimum for XAUUSD is 1:2 — you only need to win 1 in 3 trades to be profitable. The higher the RRR, the less often you need to be right.';
+}
+
+// 3.1 Market Structure
+function msConfig(idx) {
+  const cfgs = [
+    {
+      label: 'Uptrend',
+      candles: [[20,24,18,23],[23,28,21,27],[27,34,26,33],[33,40,31,39],[39,44,37,42],[42,43,33,35],[35,37,28,30],[30,33,27,32],[32,41,31,40],[40,50,39,48],[48,57,46,55],[55,57,47,49],[49,51,43,45],[45,48,43,47],[47,55,46,54],[54,63,52,62],[62,70,61,69],[69,76,67,74]],
+      zz: [[0,23],[5,44],[8,28],[10,57],[13,43],[17,76]], zzCol: GRN, zz2: null,
+      hlines: [{p:44,col:'rgba(61,186,126,0.3)',dash:'5 3'},{p:57,col:'rgba(61,186,126,0.2)',dash:'5 3'}],
+      swings: [[5,44,'HH1',true,GRN],[8,28,'HL1',false,GRN],[10,57,'HH2',true,GRN],[13,43,'HL2',false,GRN],[17,76,'HH3',true,GRN]],
+      bos: null, choch: null,
+      cap: 'Price makes Higher Highs (HH) and Higher Lows (HL) — a clear uptrend staircase. The green zigzag traces the structural path. As long as both conditions hold, only look for long entries. Never fight the structure.'
+    },
+    {
+      label: 'Downtrend',
+      candles: [[76,80,72,74],[74,76,66,67],[67,70,60,61],[61,63,55,56],[56,58,52,54],[54,56,50,51],[51,58,50,56],[56,64,55,62],[62,69,61,67],[67,68,59,60],[60,62,51,52],[52,54,44,45],[45,47,37,38],[38,40,34,36],[36,39,35,38],[38,46,37,44],[44,51,43,49],[49,52,48,50],[50,52,41,42],[42,44,33,34],[34,36,22,23],[23,26,18,20]],
+      zz: [[0,74],[5,50],[8,68],[13,34],[18,52],[21,18]], zzCol: RED, zz2: null,
+      hlines: [{p:68,col:'rgba(224,92,92,0.25)',dash:'5 3'},{p:52,col:'rgba(224,92,92,0.2)',dash:'5 3'}],
+      swings: [[5,50,'LL1',false,RED],[8,68,'LH1',true,RED],[13,34,'LL2',false,RED],[18,52,'LH2',true,RED],[21,18,'LL3',false,RED]],
+      bos: null, choch: null,
+      cap: 'Lower Lows (LL) and Lower Highs (LH). The red zigzag shows structural decay. Those green bounce candles look like buy opportunities — they are traps forming LH points. Only short setups in a downtrend.'
+    },
+    {
+      label: 'BOS',
+      candles: [[20,24,18,23],[23,29,22,28],[28,36,27,35],[35,42,33,40],[40,44,32,34],[34,36,28,30],[30,32,27,31],[31,37,30,36],[36,46,35,45],[45,52,43,50],[50,53,43,45],[45,47,42,44],[44,48,43,46],[46,55,45,54],[54,63,52,62],[62,70,61,68],[68,76,67,74],[74,79,72,77]],
+      zz: [[0,23],[4,44],[7,28],[8,45],[10,53],[12,42],[17,79]], zzCol: GRN, zz2: null,
+      hlines: [{p:44,col:BLU,dash:'7 3',label:'Old resistance → new support',side:'right'}],
+      zones: [{p1:41,p2:46,x0frac:12,col:'rgba(91,156,246,0.1)'}],
+      swings: [[4,44,'HH1',true,GRN],[7,28,'HL1',false,GRN],[10,53,'HH2',true,GRN],[12,42,'HL2',false,BLU],[17,79,'HH3',true,GRN]],
+      bos: {ci:8, p:45},
+      cap: 'The highlighted candle closes above HH1 (44) — BOS confirmed. Critical: old resistance flips to support (blue zone). Price pulls back, tests that exact level (HL2), rejects, then surges to HH3. The pullback to the flipped level is the entry.'
+    },
+    {
+      label: 'CHoCH',
+      candles: [[24,28,22,27],[27,33,26,32],[32,39,31,38],[38,45,37,44],[44,45,34,36],[36,38,30,32],[32,36,29,35],[35,44,34,43],[43,53,42,52],[52,57,51,56],[56,57,47,49],[49,52,47,50],[50,54,46,48],[48,51,43,47],[47,50,41,45],[45,47,38,40],[40,42,30,32],[32,35,24,26],[26,29,19,21],[21,24,14,16],[16,19,10,12],[12,14,7,9]],
+      zz: [[0,27],[4,45],[6,30],[9,57],[13,47],[16,30]], zzCol: GRN, zz2: [[13,47],[16,30],[17,40],[21,8]], zz2Col: RED,
+      hlines: [{p:30,col:'rgba(224,92,92,0.6)',dash:'7 3',label:'HL1 — breaks on CHoCH',side:'right'}],
+      swings: [[4,45,'HH1',true,GRN],[6,30,'HL1',false,GRN],[9,57,'HH2',true,GRN],[13,47,'LH',true,RED]],
+      choch: {ci:16, p:30},
+      cap: 'Step 1: After HH2, price only reaches 47 (LH — lower than HH2). Momentum fails. Step 2: The highlighted candle breaks below HL1 (30) — CHoCH. Zigzag turns red. Stop buying. Wait for the next LH to form, then short its rejection.'
+    }
+  ];
+  return cfgs[idx];
+}
+
+function drawMS(idx, wrap, cap) {
+  const cfg = msConfig(idx);
+  const x0 = 48, yt = 30, yb = 250, sl = 26, bw = 13, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 262);
+  drawGrid(svg, x0, W - 20, yt, yb);
+  // zones
+  if (cfg.zones) cfg.zones.forEach(z => {
+    const x0z = x0 + z.x0frac * sl;
+    drawZone(svg, z.p1, z.p2, x0z, W - 20, yt, yb, z.col);
+  });
+  // hlines
+  if (cfg.hlines) cfg.hlines.forEach(h => hline(svg, h.p, x0, W - 20, yt, yb, h.col, h.dash, h.label || '', h.side || 'right'));
+  // zigzag
+  if (cfg.zz) drawZigzag(svg, cfg.zz, x0, yt, yb, sl, cfg.zzCol);
+  if (cfg.zz2) drawZigzag(svg, cfg.zz2, x0, yt, yb, sl, cfg.zz2Col);
+  // candles
+  drawCandles(svg, cfg.candles, x0, yt, yb, sl, bw);
+  // BOS annotation
+  if (cfg.bos) {
+    const bci = cfg.bos.ci, bp = cfg.bos.p;
+    const bx = cx(bci), by = py(bp);
+    const cc = cfg.candles[bci];
+    svg.appendChild(se('rect', { x: bx - bw / 2 - 2, y: py(cc[1]) - 3, width: bw + 4, height: py(cc[2]) - py(cc[1]) + 6, fill: 'rgba(91,156,246,0.12)', rx: '2', stroke: BLU, 'stroke-width': '1' }));
+    drawArrow(svg, bx, by + 22, bx, by + 5, BLU);
+    svg.appendChild(st(bx, by + 34, 'BOS', 10, 500, BLU));
+  }
+  // CHoCH annotation
+  if (cfg.choch) {
+    const cci = cfg.choch.ci, cp = cfg.choch.p;
+    const ccx = cx(cci), ccy = py(cp);
+    const cc = cfg.candles[cci];
+    svg.appendChild(se('rect', { x: ccx - bw / 2 - 2, y: py(cc[1]) - 3, width: bw + 4, height: py(cc[2]) - py(cc[1]) + 6, fill: 'rgba(224,92,92,0.1)', rx: '2', stroke: RED, 'stroke-width': '1' }));
+    drawArrow(svg, ccx, ccy - 20, ccx, ccy - 5, RED);
+    svg.appendChild(st(ccx + 22, ccy + 18, 'CHoCH', 10, 500, RED, 'start'));
+  }
+  // swing labels
+  if (cfg.swings) cfg.swings.forEach(s => swingDot(svg, s[0], s[1], s[2], s[3], s[4], x0, yt, yb, sl));
+  wrap.appendChild(svg);
+  cap.textContent = cfg.cap;
+}
+
+// 4.1 Order Blocks
+function drawOB(idx, wrap, cap) {
+  const x0 = 48, yt = 30, yb = 252, sl = 26, bw = 13, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 264);
+  drawGrid(svg, x0, W - 20, yt, yb);
+
+  if (idx === 0) {
+    // Bullish OB: downtrend then last red candle before bullish impulse
+    const candles = [
+      [72,76,68,70],[70,72,62,63],[63,66,56,57],[57,60,52,54],[54,56,48,50],
+      [50,52,44,46],[46,48,42,44],
+      [44,46,39,40], // <-- Bullish OB (last red before impulse)
+      [40,52,39,51],[51,61,50,60],[60,70,59,69],[69,78,68,77], // impulse up (BOS)
+      [77,78,67,69],[69,71,61,63],[63,65,58,60],[60,63,57,61], // pullback to OB
+      [61,68,60,67],[67,76,66,75],[75,83,74,82] // continuation
+    ];
+    const obHi = 46, obLo = 39;
+    // Draw zone AFTER svg is created
+    drawZone(svg, obLo, obHi, cx(7) + sl * 0.4, W - 20, yt, yb, 'rgba(201,168,76,0.1)');
+    hline(svg, obHi, cx(7), W - 20, yt, yb, GLD, '5 3', 'OB top', 'right');
+    hline(svg, obLo, cx(7), W - 20, yt, yb, GLD, '5 3', 'OB bottom', 'right');
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    // Highlight OB candle
+    const obc = candles[7];
+    svg.appendChild(se('rect', { x: cx(7) - bw / 2 - 2, y: py(obc[1]) - 3, width: bw + 4, height: py(obc[2]) - py(obc[1]) + 6, fill: 'rgba(201,168,76,0.18)', rx: '2', stroke: GLD, 'stroke-width': '1.5' }));
+    svg.appendChild(st(cx(7), py(obc[2]) + 14, 'Bullish OB', 9, 500, GLD));
+    swingDot(svg, 11, 78, 'BOS', true, GRN, x0, yt, yb, sl);
+    swingDot(svg, 15, 57, 'Entry zone', false, BLU, x0, yt, yb, sl);
+    drawArrow(svg, cx(15), py(57) + 22, cx(15), py(57) + 6, GRN);
+    cap.textContent = 'Bullish OB = last red candle before the institutional bullish impulse (candle 8). After the BOS, price pulls back into the OB zone. Institutions defend their positions here, creating a rejection. Entry: close above OB on rejection. Stop: below OB bottom.';
+  } else {
+    // Bearish OB: uptrend then last green candle before bearish impulse
+    const candles = [
+      [28,32,26,31],[31,36,30,35],[35,42,34,41],[41,49,40,48],[48,56,47,55],
+      [55,62,54,61],[61,68,60,67],
+      [67,72,66,71], // <-- Bearish OB (last green before impulse)
+      [71,72,59,60],[60,62,50,51],[51,53,42,43],[43,45,33,34], // impulse down
+      [34,36,24,26],[26,28,18,20],[20,24,15,17],[17,20,16,19], // pullback to OB
+      [19,27,18,26],[26,35,25,34],
+      [34,42,31,36],[36,47,35,42],[42,45,36,38],
+      [38,40,31,33],[33,36,25,27] // rejection and down
+    ];
+    const obHi = 72, obLo = 66;
+    drawZone(svg, obLo, obHi, cx(7) + sl * 0.4, W - 20, yt, yb, 'rgba(224,92,92,0.1)');
+    hline(svg, obHi, cx(7), W - 20, yt, yb, RED, '5 3', 'OB top', 'right');
+    hline(svg, obLo, cx(7), W - 20, yt, yb, RED, '5 3', 'OB bottom', 'right');
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    const obc = candles[7];
+    svg.appendChild(se('rect', { x: cx(7) - bw / 2 - 2, y: py(obc[1]) - 3, width: bw + 4, height: py(obc[2]) - py(obc[1]) + 6, fill: 'rgba(224,92,92,0.15)', rx: '2', stroke: RED, 'stroke-width': '1.5' }));
+    svg.appendChild(st(cx(7), py(obc[1]) - 14, 'Bearish OB', 9, 500, RED));
+    swingDot(svg, 11, 33, 'BOS', false, RED, x0, yt, yb, sl);
+    drawArrow(svg, cx(21), py(candles[21][1]) - 18, cx(21), py(candles[21][1]) - 4, RED);
+    svg.appendChild(st(cx(21) + 16, py(candles[21][1]) - 26, 'Short entry', 9, 500, RED, 'start'));
+    cap.textContent = 'Bearish OB = last green candle before the institutional sell-off (candle 8). After price drops and creates a BOS, it rallies back into the OB zone. Institutions defend their short, rejecting price. Entry: close below OB on rejection. Stop: above OB top.';
+  }
+  wrap.appendChild(svg);
+}
+
+// 4.2 FVG
+function drawFVG(idx, wrap, cap) {
+  const x0 = 48, yt = 30, yb = 252, sl = 28, bw = 14, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 264);
+  drawGrid(svg, x0, W - 20, yt, yb);
+
+  if (idx === 0) {
+    // Bullish FVG: gap between c1 high (46) and c3 low (55)
+    const candles = [
+      [30,34,28,32],[32,37,31,36],[36,41,35,40],[40,45,39,44],
+      [44,46,36,38], // C1
+      [38,62,37,61], // big impulse C2
+      [61,65,55,63], // C3
+      [63,64,54,56],[56,58,50,52],[52,55,46,48],[48,52,45,50],
+      [50,54,44,53],[53,61,52,60],[60,68,59,67],[67,75,66,74]
+    ];
+    const fvgTop = 55, fvgBot = 46; // gap zone
+    // Draw FVG zone between C1 and C3
+    const gx0 = cx(4) + bw / 2 + 2, gx1 = cx(6) - bw / 2 - 2;
+    drawZone(svg, fvgBot, fvgTop, gx0, gx1, yt, yb, 'rgba(91,156,246,0.3)');
+    svg.appendChild(se('line', { x1: gx0, y1: py(fvgTop), x2: gx1, y2: py(fvgTop), stroke: BLU, 'stroke-width': '1' }));
+    svg.appendChild(se('line', { x1: gx0, y1: py(fvgBot), x2: gx1, y2: py(fvgBot), stroke: BLU, 'stroke-width': '1' }));
+    svg.appendChild(st((gx0 + gx1) / 2, py((fvgTop + fvgBot) / 2), 'FVG', 11, 500, BLU));
+    // Extend fill zone
+    drawZone(svg, fvgBot, fvgTop, gx1, W - 20, yt, yb, 'rgba(91,156,246,0.07)');
+    hline(svg, fvgTop, gx1, W - 20, yt, yb, BLU, '5 3', 'FVG top', 'right');
+    hline(svg, fvgBot, gx1, W - 20, yt, yb, BLU, '5 3', 'FVG bottom (entry)', 'right');
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    ['C1','C2','C3'].forEach((l, i) => svg.appendChild(st(cx(4 + i), py(candles[4 + i][i===1?1:2]) + (i === 1 ? -12 : 14), l, 9, 500, '#8b8f99')));
+    drawArrow(svg, cx(11), py(candles[11][2]) + 22, cx(11), py(candles[11][2]) + 6, GRN);
+    svg.appendChild(st(cx(11), py(candles[11][2]) + 34, 'FVG filled — long entry', 9, 500, GRN));
+    cap.textContent = 'Bullish FVG: gap between C1 high (46) and C3 low (55) was never traded (blue zone). Price is drawn back to fill it. When price enters the FVG and shows a rejection candle, that is your long entry. The FVG is a demand zone until fully filled.';
+  } else {
+    // Bearish FVG
+    const candles = [
+      [70,74,68,72],[72,76,71,75],[75,80,74,79],[79,82,78,81],
+      [81,83,73,74], // C1
+      [74,75,50,51], // big impulse down C2
+      [51,60,49,52], // C3
+      [52,54,44,46],[46,50,41,43],[43,47,38,41],[41,48,40,46],
+      [46,55,45,49],[49,52,40,42],[42,45,33,35],[35,38,26,28]
+    ];
+    const fvgTop = 73, fvgBot = 60;
+    const gx0 = cx(4) + bw / 2 + 2, gx1 = cx(6) - bw / 2 - 2;
+    drawZone(svg, fvgBot, fvgTop, gx0, gx1, yt, yb, 'rgba(224,92,92,0.3)');
+    svg.appendChild(se('line', { x1: gx0, y1: py(fvgTop), x2: gx1, y2: py(fvgTop), stroke: RED, 'stroke-width': '1' }));
+    svg.appendChild(se('line', { x1: gx0, y1: py(fvgBot), x2: gx1, y2: py(fvgBot), stroke: RED, 'stroke-width': '1' }));
+    svg.appendChild(st((gx0 + gx1) / 2, py((fvgTop + fvgBot) / 2), 'FVG', 11, 500, RED));
+    drawZone(svg, fvgBot, fvgTop, gx1, W - 20, yt, yb, 'rgba(224,92,92,0.07)');
+    hline(svg, fvgTop, gx1, W - 20, yt, yb, RED, '5 3', 'FVG top (entry)', 'right');
+    hline(svg, fvgBot, gx1, W - 20, yt, yb, RED, '5 3', 'FVG bottom', 'right');
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    ['C1','C2','C3'].forEach((l, i) => svg.appendChild(st(cx(4 + i), py(candles[4 + i][i===1?2:1]) + (i === 1 ? 14 : -12), l, 9, 500, '#8b8f99')));
+    drawArrow(svg, cx(11), py(candles[11][1]) - 18, cx(11), py(candles[11][1]) - 4, RED);
+    svg.appendChild(st(cx(11) + 16, py(candles[11][1]) - 26, 'Short entry', 9, 500, RED, 'start'));
+    cap.textContent = 'Bearish FVG: gap between C1 low (73) and C3 high (60) — never traded. Price rallies back up into this zone. When it rejects from the FVG top, that is your short entry. Stop above FVG top. In a D1 downtrend, bearish FVGs are high-priority short zones.';
+  }
+  wrap.appendChild(svg);
+}
+
+// 4.3 Liquidity Sweeps
+function drawLiq(idx, wrap, cap) {
+  const x0 = 48, yt = 30, yb = 252, sl = 26, bw = 13, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 264);
+  drawGrid(svg, x0, W - 20, yt, yb);
+
+  if (idx === 0) {
+    // Bullish sweep: price wicks below swing low, closes back above, then reverses up
+    const swingLow = 38;
+    const candles = [
+      [60,63,57,61],[61,63,58,62],[62,64,57,60],[60,62,55,58],[58,61,54,57],
+      [57,60,53,56],[56,58,52,55],[55,57,51,54],[54,56,50,53],[53,56,51,54],
+      [54,55,30,44], // sweep candle: wick pierces below 38, closes at 44
+      [44,54,43,53],[53,62,52,61],[61,70,60,69],[69,77,68,76],[76,82,74,80]
+    ];
+    hline(svg, swingLow, x0, W - 20, yt, yb, GLD, '6 3', 'Swing Low — retail stops cluster below', 'right');
+    drawZone(svg, 28, swingLow, cx(10) - bw, cx(10) + bw + 4, yt, yb, 'rgba(224,92,92,0.12)');
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    const sc = candles[10];
+    svg.appendChild(se('rect', { x: cx(10) - bw / 2 - 2, y: py(sc[1]) - 3, width: bw + 4, height: py(sc[2]) - py(sc[1]) + 6, fill: 'rgba(201,168,76,0.1)', rx: '2', stroke: GLD, 'stroke-width': '1' }));
+    svg.appendChild(st(cx(10) + 18, py(sc[2]) + 10, 'Wick pierces stops', 9, 500, RED, 'start'));
+    svg.appendChild(st(cx(10) + 18, py(sc[2]) + 21, 'Candle closes back above', 9, 400, GLD, 'start'));
+    drawArrow(svg, cx(11), py(candles[11][2]) + 22, cx(11), py(candles[11][2]) + 6, GRN);
+    svg.appendChild(st(cx(11), py(candles[11][2]) + 34, 'Entry long', 9, 500, GRN));
+    hline(svg, 28, cx(10) - bw, cx(10) + bw + 10, yt, yb, RED, '4 2', 'Stop below wick', 'left');
+    cap.textContent = 'The sweep candle wicks below the swing low (gold line) where retail stop losses cluster. Institutions collect that liquidity, then reverse. The candle closes back above the level. That close-back is your trigger. Enter long on next candle, stop below the sweep wick low.';
+  } else {
+    // Bearish sweep: wick above swing high, closes back below
+    const swingHigh = 62;
+    const candles = [
+      [40,43,38,42],[42,46,41,45],[45,49,44,48],[48,52,47,51],[51,55,50,54],
+      [54,57,53,56],[56,59,55,58],[58,61,57,60],[60,63,59,62],[62,63,61,62],
+      [62,78,48,50], // sweep: wick above 62, close at 50
+      [50,52,40,41],[41,43,33,34],[34,37,26,28],[28,31,20,22],[22,25,15,17]
+    ];
+    hline(svg, swingHigh, x0, W - 20, yt, yb, GLD, '6 3', 'Swing High — buy-stops cluster above', 'right');
+    drawZone(svg, swingHigh, 79, cx(10) - bw, cx(10) + bw + 4, yt, yb, 'rgba(224,92,92,0.12)');
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    const sc = candles[10];
+    svg.appendChild(se('rect', { x: cx(10) - bw / 2 - 2, y: py(sc[1]) - 3, width: bw + 4, height: py(sc[2]) - py(sc[1]) + 6, fill: 'rgba(201,168,76,0.1)', rx: '2', stroke: GLD, 'stroke-width': '1' }));
+    svg.appendChild(st(cx(10) + 18, py(sc[1]) - 20, 'Wick sweeps stops', 9, 500, RED, 'start'));
+    svg.appendChild(st(cx(10) + 18, py(sc[1]) - 9, 'Closes back below', 9, 400, GLD, 'start'));
+    drawArrow(svg, cx(11), py(candles[11][1]) - 20, cx(11), py(candles[11][1]) - 5, RED);
+    svg.appendChild(st(cx(11), py(candles[11][1]) - 30, 'Entry short', 9, 500, RED));
+    hline(svg, 79, cx(10) - bw, cx(10) + bw + 10, yt, yb, RED, '4 2', 'Stop above wick', 'left');
+    cap.textContent = 'Price sweeps above the swing high where buy-stops and breakout orders sit. Institutions collect that liquidity and reverse sharply. Candle closes back below the high. Short entry on next candle, stop above the sweep wick. This pattern repeats on XAUUSD at the London open (2-5am EST).';
+  }
+  wrap.appendChild(svg);
+}
+
+// 4.4 Fibonacci Retracement
+function drawFibRet(wrap, cap) {
+  const x0 = 48, yt = 30, yb = 252, sl = 26, bw = 12, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 264);
+  drawGrid(svg, x0, W - 20, yt, yb);
+  const candles = [
+    [22,26,20,25],[25,31,24,30],[30,38,29,37],[37,44,36,43],[43,51,42,50],
+    [50,58,49,57],[57,65,56,64],[64,72,63,71],[71,78,70,77],[77,84,76,83],
+    [83,84,74,75],[75,77,66,68],[68,70,62,64],[64,66,58,60],[60,63,55,57],
+    [57,59,53,55],[55,58,52,54]
+  ];
+  const swHi = 83, swLo = 22, range = swHi - swLo;
+  const fibLevels = [
+    { pct: 0.236, label: '23.6%', col: 'rgba(255,255,255,0.2)' },
+    { pct: 0.382, label: '38.2%', col: BLU },
+    { pct: 0.500, label: '50.0%', col: GLD },
+    { pct: 0.618, label: '61.8% — Golden Ratio', col: GRN },
+    { pct: 0.786, label: '78.6%', col: '#a78bfa' }
+  ];
+  hline(svg, swHi, x0, W - 20, yt, yb, 'rgba(255,255,255,0.15)', '3 3', '0% (Swing High)', 'left');
+  hline(svg, swLo, x0, W - 20, yt, yb, 'rgba(255,255,255,0.1)', '3 3', '100% (Swing Low)', 'left');
+  fibLevels.forEach(f => {
+    const p = swHi - f.pct * range;
+    drawZone(svg, p - 1, p + 1, cx(9), W - 20, yt, yb, 'rgba(255,255,255,0.04)');
+    hline(svg, p, cx(9), W - 20, yt, yb, f.col, '5 3', f.label, 'right');
+  });
+  drawCandles(svg, candles, x0, yt, yb, sl, bw);
+  svg.appendChild(st(cx(9), py(swHi) - 12, 'Swing High', 9, 500, '#e2e4e8'));
+  svg.appendChild(st(cx(0), py(swLo) + 12, 'Swing Low', 9, 500, '#e2e4e8'));
+  wrap.appendChild(svg);
+  cap.textContent = 'Draw Fibonacci from Swing Low to Swing High. Price pulls back after the impulse. 61.8% (green) is the primary entry zone — the Golden Ratio. 78.6% is the last structural defense. When a Fibonacci level aligns with an Order Block, the zone has doubled conviction.';
+}
+
+// 4.5 Fibonacci Extensions
+function drawFibExt(wrap, cap) {
+  const x0 = 48, yt = 26, yb = 248, sl = 25, bw = 12, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 268);
+  drawGrid(svg, x0, W - 20, yt, yb);
+  const swLo = 20, swHi = 70, retLo = 46, range = swHi - swLo;
+  const candles = [
+    [20,24,19,23],[23,30,22,29],[29,37,28,36],[36,44,35,43],[43,51,42,50],
+    [50,58,49,57],[57,65,56,64],[64,70,63,69], // Leg A up
+    [69,70,61,63],[63,65,55,57],[57,59,49,51],[51,53,44,46], // Leg B down
+    [46,51,45,50],[50,58,49,57],[57,66,56,65],[65,74,63,72],[72,80,71,79],
+    [79,85,78,84],[85,88,84,87] // Leg C up to extensions
+  ];
+  const ext1 = Math.min(retLo + 1.272 * range, 96);
+  const ext2 = Math.min(retLo + 1.618 * range, 99);
+  hline(svg, swHi, x0, cx(11), yt, yb, 'rgba(255,255,255,0.15)', '4 3', 'Swing High (A)', 'left');
+  hline(svg, swLo, x0, cx(11), yt, yb, 'rgba(255,255,255,0.1)', '4 3', 'Swing Low (B)', 'left');
+  hline(svg, retLo, cx(11), W - 20, yt, yb, GLD, '5 3', 'Entry: 61.8% retrace (C)', 'right');
+  drawZone(svg, ext1 - 1.5, ext1 + 1.5, cx(11), W - 20, yt, yb, 'rgba(61,186,126,0.08)');
+  drawZone(svg, ext2 - 1.5, ext2 + 1.5, cx(11), W - 20, yt, yb, 'rgba(61,186,126,0.05)');
+  hline(svg, ext1, cx(11), W - 20, yt, yb, GRN, '6 3', 'TP1: 1.272 ext — close 50%', 'right');
+  hline(svg, ext2, cx(11), W - 20, yt, yb, 'rgba(61,186,126,0.6)', '6 3', 'TP2: 1.618 ext — runner', 'right');
+  drawCandles(svg, candles, x0, yt, yb, sl, bw);
+  svg.appendChild(st(cx(7), py(swHi) - 12, 'A', 10, 500, '#8b8f99'));
+  svg.appendChild(st(cx(11), py(retLo) + 14, 'C (entry)', 9, 500, GLD));
+  wrap.appendChild(svg);
+  cap.textContent = 'After entering at the 61.8% retracement (C), TP1 at 1.272 extension — close 50% here and move stop to break-even. Let the remaining 50% run to 1.618 (TP2). XAUUSD respects these extension levels consistently on H4 and Daily setups.';
+}
+
+// 4.6 Confluence
+function drawConf(wrap, cap) {
+  const x0 = 48, yt = 28, yb = 252, sl = 25, bw = 12, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 268);
+  drawGrid(svg, x0, W - 20, yt, yb);
+  const candles = [
+    [22,26,21,25],[25,32,24,31],[31,40,30,39],[39,47,38,46],[46,55,45,54],
+    [54,61,53,60],[60,68,59,67],[67,74,66,73], // impulse up
+    [73,74,63,65],[65,67,57,59],[59,62,52,54],[54,56,47,49],
+    [49,51,43,45],[45,48,43,47], // pullback to zone
+    [47,52,46,51],[51,59,50,58],[58,67,57,66],[66,74,65,73] // continuation
+  ];
+  const obHi = 48, obLo = 43, fibLevel = 46;
+  // OB zone (gold)
+  drawZone(svg, obLo, obHi, cx(12), W - 20, yt, yb, 'rgba(201,168,76,0.12)');
+  hline(svg, obHi, cx(12), W - 20, yt, yb, GLD, '5 3', 'Bullish OB top', 'right');
+  hline(svg, obLo, cx(12), W - 20, yt, yb, GLD, '5 3', 'Bullish OB bottom', 'right');
+  // 61.8 Fib level
+  hline(svg, fibLevel, cx(7), W - 20, yt, yb, GRN, '7 3', '61.8% Fib', 'right');
+  // Confluence label box
+  const confMidY = py((obHi + obLo) / 2);
+  const bx = cx(13), bw2 = 95;
+  svg.appendChild(se('rect', { x: bx, y: confMidY - 11, width: bw2, height: 22, fill: 'rgba(201,168,76,0.18)', rx: '4', stroke: GLD, 'stroke-width': '0.8' }));
+  svg.appendChild(st(bx + bw2 / 2, confMidY, 'CONFLUENCE ZONE', 9, 500, GLD));
+  drawCandles(svg, candles, x0, yt, yb, sl, bw);
+  swingDot(svg, 7, 74, 'HH (BOS)', true, GRN, x0, yt, yb, sl);
+  swingDot(svg, 13, 45, 'OB + Fib entry', false, GLD, x0, yt, yb, sl);
+  drawArrow(svg, cx(14), py(candles[14][2]) + 22, cx(14), py(candles[14][2]) + 6, GRN);
+  wrap.appendChild(svg);
+  cap.textContent = 'Gold band = Bullish Order Block (43-48). Green line = 61.8% Fibonacci. Both independently point to the same price zone. That agreement is the confluence. Add D1 structural bias pointing up and you have a three-confluence setup — the highest-quality entry in this curriculum.';
+}
+
+// 5.1 200 EMA
+function drawEMA(idx, wrap, cap) {
+  const x0 = 48, yt = 28, yb = 252, sl = 26, bw = 13, W = 600;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const svg = mkSvg(W, 268);
+  drawGrid(svg, x0, W - 20, yt, yb);
+
+  if (idx === 0) {
+    // Correct use: price above EMA = long bias only
+    const candles = [
+      [32,36,30,34],[34,39,33,38],[38,44,37,43],[43,50,42,49],[49,55,48,54],
+      [54,57,47,49],[49,51,44,46],[46,52,45,51],[51,60,50,59],[59,66,58,65],
+      [65,68,57,59],[59,62,54,57],[57,60,53,58],[58,65,57,64],[64,71,63,70],
+      [70,75,68,73],[73,74,66,68],[68,70,64,67],[67,72,66,71],[71,78,70,77]
+    ];
+    const emaPts = [[0,28],[3,32],[6,38],[9,44],[12,50],[15,55],[18,60],[19,63]];
+    let d = `M${cx(emaPts[0][0])} ${py(emaPts[0][1])}`;
+    emaPts.slice(1).forEach(p => d += ` L${cx(p[0])} ${py(p[1])}`);
+    svg.appendChild(se('path', { d, fill: 'none', stroke: GLD, 'stroke-width': '2', 'stroke-linecap': 'round' }));
+    svg.appendChild(st(cx(19) + 20, py(63), '200 EMA', 10, 500, GLD, 'start'));
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    svg.appendChild(st(300, py(72), 'LONG BIAS ONLY — price above 200 EMA', 11, 500, 'rgba(61,186,126,0.8)'));
+    svg.appendChild(st(300, py(34), 'Only buy setups from SMC + Fib zones', 10, 400, 'rgba(61,186,126,0.45)'));
+    cap.textContent = 'When price is above the 200 EMA on D1: bias is bullish. Only look for long setups from your SMC + Fibonacci zones. The EMA is NOT the entry — it is the one-line filter that prevents you from buying in a structural downtrend.';
+  } else {
+    // Wrong use: entering at EMA touch
+    const candles = [
+      [64,68,62,66],[66,72,65,71],[71,76,70,75],[75,78,74,77],[77,76,68,70],
+      [70,72,63,65],[65,67,61,63],[63,66,60,64],
+      [64,70,60,67], // "EMA touch — buy" (wrong)
+      [67,65,54,56],[56,59,49,51],[51,54,44,46],[46,49,39,41],[41,44,33,35]
+    ];
+    const emaPts = [[0,68],[3,69],[6,68],[9,64],[11,59],[13,54]];
+    let d = `M${cx(emaPts[0][0])} ${py(emaPts[0][1])}`;
+    emaPts.slice(1).forEach(p => d += ` L${cx(p[0])} ${py(p[1])}`);
+    svg.appendChild(se('path', { d, fill: 'none', stroke: GLD, 'stroke-width': '2', 'stroke-linecap': 'round' }));
+    svg.appendChild(st(cx(13) + 18, py(54), '200 EMA', 10, 500, GLD, 'start'));
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    drawArrow(svg, cx(8), py(candles[8][2]) + 22, cx(8), py(candles[8][2]) + 6, RED);
+    svg.appendChild(st(cx(8) + 18, py(candles[8][2]) + 30, '"EMA touch = buy" — WRONG', 9, 500, RED, 'start'));
+    svg.appendChild(st(cx(8) + 18, py(candles[8][2]) + 41, 'Price continues lower', 9, 400, RED, 'start'));
+    cap.textContent = 'Do NOT enter just because price touches the 200 EMA. In a downtrending D1 context, EMA touches are just pauses in the sell-off. The EMA has one job: directional bias. All entry decisions come from SMC zones and Fibonacci levels.';
+  }
+  wrap.appendChild(svg);
+}
+
+// 5.2 RSI Divergence
+function drawRSI(idx, wrap, cap) {
+  const x0 = 48, yt = 18, yb = 142, sl = 26, bw = 13, W = 600;
+  const ryt = 168, ryb = 250;
+  const py = pyFn(yt, yb), cx = cxFn(x0, sl);
+  const rpy = pyFn(ryt, ryb);
+  const svg = mkSvg(W, 265);
+  // Price grid
+  [20, 40, 60, 80].forEach(g => {
+    const y = py(g);
+    svg.appendChild(se('line', { x1: x0, y1: y, x2: W - 20, y2: y, stroke: 'rgba(255,255,255,0.05)', 'stroke-width': '0.5' }));
+    svg.appendChild(st(x0 - 5, y, g, 9, 400, '#555a66', 'end'));
+  });
+  // Divider
+  svg.appendChild(se('line', { x1: x0, y1: 158, x2: W - 20, y2: 158, stroke: 'rgba(255,255,255,0.08)', 'stroke-width': '0.8' }));
+  svg.appendChild(st(30, rpy(60), 'RSI', 9, 500, '#555a66'));
+  // RSI 70/30 lines
+  svg.appendChild(se('line', { x1: x0, y1: rpy(70), x2: W - 20, y2: rpy(70), stroke: 'rgba(224,92,92,0.2)', 'stroke-width': '0.8', 'stroke-dasharray': '3 2' }));
+  svg.appendChild(se('line', { x1: x0, y1: rpy(30), x2: W - 20, y2: rpy(30), stroke: 'rgba(61,186,126,0.2)', 'stroke-width': '0.8', 'stroke-dasharray': '3 2' }));
+  svg.appendChild(st(x0 - 5, rpy(70), '70', 9, 400, '#555a66', 'end'));
+  svg.appendChild(st(x0 - 5, rpy(30), '30', 9, 400, '#555a66', 'end'));
+
+  if (idx === 0) {
+    // Bearish divergence: price HH, RSI LH
+    const candles = [
+      [40,44,38,42],[42,48,41,47],[47,55,46,54],[54,62,53,61],[61,68,60,67],
+      [67,70,60,62],[62,65,57,60],[60,66,59,65],[65,72,64,71],
+      [71,75,70,74], // HH1
+      [74,75,66,68],[68,70,63,66],[66,70,65,69],[69,74,68,73],
+      [73,77,72,76], // HH2 (higher price)
+      [76,77,67,69],[69,72,63,65]
+    ];
+    const rsi = [35,42,52,60,65,58,53,57,64,70,62,57,60,65,62,55,50];
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    let rp = `M${cx(0)} ${rpy(rsi[0])}`;
+    rsi.slice(1).forEach((r, i) => rp += ` L${cx(i+1)} ${rpy(r)}`);
+    svg.appendChild(se('path', { d: rp, fill: 'none', stroke: BLU, 'stroke-width': '1.5', 'stroke-linecap': 'round' }));
+    swingDot(svg, 9, 75, 'HH1', true, GRN, x0, yt, yb, sl);
+    swingDot(svg, 14, 77, 'HH2 ↑', true, GRN, x0, yt, yb, sl);
+    // RSI peaks
+    const r1x = cx(9), r1y = rpy(rsi[9]), r2x = cx(14), r2y = rpy(rsi[14]);
+    svg.appendChild(se('circle', { cx: r1x, cy: r1y, r: '3', fill: BLU }));
+    svg.appendChild(se('circle', { cx: r2x, cy: r2y, r: '3', fill: RED }));
+    svg.appendChild(st(r1x, r1y - 10, 'RSI 70', 9, 500, BLU));
+    svg.appendChild(st(r2x, r2y - 10, 'RSI 62 ↓', 9, 500, RED));
+    // Divergence line
+    svg.appendChild(se('line', { x1: r1x, y1: r1y, x2: r2x, y2: r2y, stroke: RED, 'stroke-width': '1', 'stroke-dasharray': '4 3' }));
+    svg.appendChild(st((r1x + r2x) / 2, r1y - 22, 'Bearish divergence', 9, 500, RED));
+    cap.textContent = 'Price makes a Higher High (HH2 > HH1) but RSI makes a Lower High (62 < 70). Momentum is weakening while price still rises. At a pre-identified SMC or Fibonacci zone, this divergence is a meaningful short confirmation. Without a pre-identified zone, it is noise.';
+  } else {
+    // Bullish divergence: price LL, RSI HL
+    const candles = [
+      [72,76,70,74],[74,77,68,70],[70,72,60,62],[62,65,55,57],[57,60,52,54],
+      [54,56,47,49],[49,51,43,45],
+      [45,47,38,40], // LL1
+      [40,42,36,38],[38,44,37,42],[42,48,41,46],[46,50,45,49],
+      [49,52,43,44], // LL2 (lower)
+      [44,46,42,45],[45,52,44,51],[51,60,50,59],[59,67,58,66]
+    ];
+    const rsi = [65,58,50,43,38,33,28,24,27,33,39,44,34,38,45,55,62];
+    drawCandles(svg, candles, x0, yt, yb, sl, bw);
+    let rp = `M${cx(0)} ${rpy(rsi[0])}`;
+    rsi.slice(1).forEach((r, i) => rp += ` L${cx(i+1)} ${rpy(r)}`);
+    svg.appendChild(se('path', { d: rp, fill: 'none', stroke: BLU, 'stroke-width': '1.5', 'stroke-linecap': 'round' }));
+    swingDot(svg, 7, 38, 'LL1', false, RED, x0, yt, yb, sl);
+    swingDot(svg, 12, 43, 'LL2 ↓', false, RED, x0, yt, yb, sl);
+    const r1x = cx(7), r1y = rpy(rsi[7]), r2x = cx(12), r2y = rpy(rsi[12]);
+    svg.appendChild(se('circle', { cx: r1x, cy: r1y, r: '3', fill: RED }));
+    svg.appendChild(se('circle', { cx: r2x, cy: r2y, r: '3', fill: GRN }));
+    svg.appendChild(st(r1x, r1y + 12, 'RSI 24', 9, 500, RED));
+    svg.appendChild(st(r2x, r2y + 12, 'RSI 34 ↑', 9, 500, GRN));
+    svg.appendChild(se('line', { x1: r1x, y1: r1y, x2: r2x, y2: r2y, stroke: GRN, 'stroke-width': '1', 'stroke-dasharray': '4 3' }));
+    svg.appendChild(st((r1x + r2x) / 2, r1y + 24, 'Bullish divergence', 9, 500, GRN));
+    cap.textContent = 'Price makes LL2 (lower than LL1) but RSI makes a Higher Low (34 > 24). Selling pressure is weakening even as price falls. At a pre-identified Fibonacci or OB support zone, this is a high-conviction long setup. RSI confirms the setup — it does not generate it.';
+  }
+  wrap.appendChild(svg);
+}
+
+// ─── CHART REGISTRY ───────────────────────────────────────────────
+const CHARTS = {
+  '1.1': c => renderTabChart(c, '1.1', [{label:'Emotional cycle', draw:drawEmotionalCycle}]),
+  '2.1': c => renderTabChart(c, '2.1', [{label:'EV comparison', draw:drawEV}]),
+  '2.3': c => renderTabChart(c, '2.3', [{label:'Break-even by RRR', draw:drawRRR}]),
+  '3.1': c => renderTabChart(c, '3.1', [
+    {label:'Uptrend',   draw:(w,ca)=>drawMS(0,w,ca)},
+    {label:'Downtrend', draw:(w,ca)=>drawMS(1,w,ca)},
+    {label:'BOS',       draw:(w,ca)=>drawMS(2,w,ca)},
+    {label:'CHoCH',     draw:(w,ca)=>drawMS(3,w,ca)}
+  ]),
+  '4.1': c => renderTabChart(c, '4.1', [
+    {label:'Bullish Order Block', draw:(w,ca)=>drawOB(0,w,ca)},
+    {label:'Bearish Order Block', draw:(w,ca)=>drawOB(1,w,ca)}
+  ]),
+  '4.2': c => renderTabChart(c, '4.2', [
+    {label:'Bullish FVG', draw:(w,ca)=>drawFVG(0,w,ca)},
+    {label:'Bearish FVG', draw:(w,ca)=>drawFVG(1,w,ca)}
+  ]),
+  '4.3': c => renderTabChart(c, '4.3', [
+    {label:'Bullish sweep (buy side)', draw:(w,ca)=>drawLiq(0,w,ca)},
+    {label:'Bearish sweep (sell side)', draw:(w,ca)=>drawLiq(1,w,ca)}
+  ]),
+  '4.4': c => renderTabChart(c, '4.4', [{label:'Fibonacci Retracement', draw:drawFibRet}]),
+  '4.5': c => renderTabChart(c, '4.5', [{label:'Fibonacci Extensions', draw:drawFibExt}]),
+  '4.6': c => renderTabChart(c, '4.6', [{label:'Confluence zone', draw:drawConf}]),
+  '5.1': c => renderTabChart(c, '5.1', [
+    {label:'Correct use — bias filter', draw:(w,ca)=>drawEMA(0,w,ca)},
+    {label:'Wrong use — entry signal', draw:(w,ca)=>drawEMA(1,w,ca)}
+  ]),
+  '5.2': c => renderTabChart(c, '5.2', [
+    {label:'Bearish divergence', draw:(w,ca)=>drawRSI(0,w,ca)},
+    {label:'Bullish divergence', draw:(w,ca)=>drawRSI(1,w,ca)}
+  ])
+};
+
+// ─── CURRICULUM DATA ──────────────────────────────────────────────
+const CURRICULUM = [
+  { id:'p1', label:'Pillar 1 — Psychology', cls:'p1',
+    why:'<b>Why first:</b> Your losses are behavioral — revenge trading, overtrading, gut-feel, gambling. These are <b>not knowledge gaps</b>. You knew better and could not stop. Psychology has zero prerequisites. Every other pillar is corrupted when this is unresolved.',
+    lessons:[
+      {id:'1.1',title:'The emotional trading cycle',sub:'Fear → greed → hope → regret — how each emotion corrupts a trade in real time',chart:true,
+       detail:'<p>Every blown account follows the same four-emotion loop. <b>Fear</b> causes hesitation or premature exits on winners. <b>Greed</b> causes oversizing and holding past target. <b>Hope</b> causes refusal to accept a loss — moving stops against yourself. <b>Regret</b> causes revenge trading — doubling down immediately after a loss.</p><p>The goal is not to eliminate emotions (impossible) but to <b>recognize which emotion you feel before you act</b> — then pause and follow your rules instead.</p>',
+       concepts:['Fear of missing out','Greed & oversizing','Hope-based stop removal','Revenge trading cycle']},
+      {id:'1.2',title:'Cognitive biases that destroy traders',sub:'Loss aversion, recency bias, confirmation bias, overconfidence',
+       detail:'<p><b>Loss aversion (Kahneman & Tversky, 1979):</b> Losses feel ~2× more painful than equivalent gains feel good. This causes holding losers too long and cutting winners too early — small wins, large losses, negative EV.</p><p><b>Recency bias:</b> After 3 losing trades you believe the system is broken. After 3 wins you believe you cannot lose. Both misread statistical noise as signal. A 60% win-rate system will still produce 4-loss streaks regularly.</p><p><b>Confirmation bias:</b> Once you decide gold is going up, you only see bullish signals. Define your bias from a fixed, rules-based process <em>before</em> looking at the chart.</p>',
+       concepts:['Loss aversion','Recency bias','Confirmation bias','Overconfidence','Gamblers fallacy']},
+      {id:'1.3',title:'Rules-based vs discretionary trading',sub:'Why a written system statistically outperforms gut feel over a large sample',
+       detail:'<p>Discretionary: every decision made in-the-moment based on how you feel. Rules-based: every decision pre-defined (if X then Y, always). Key advantage: a rules-based system can be <b>backtested</b>. You can review 100 trades and objectively measure your edge. You cannot backtest a gut feeling.</p><p>Rules are reviewed monthly, outside trading hours, in a calm state, based on data. <b>Never change rules during a trade or a losing streak.</b></p>',
+       concepts:['Systematic trading','Backtesting basics','Rule review process','No in-trade adjustments']},
+      {id:'1.4',title:'Building a pre-trade checklist',sub:'A mechanical gate you must pass before every entry',
+       detail:'<p>A written list of conditions that must ALL be true before entry. One failure = no trade, no exceptions.</p><p>Basic XAUUSD checklist: (1) What is the D1 structure bias? (2) Does H4 structure align? (3) Is there a valid SMC zone? (4) Is my SL already defined? (5) Is RRR ≥ 1:2? (6) Have I hit my daily loss limit? Two minutes to run. Eliminates impulse entries by forcing sequential, conscious evaluation.</p>',
+       concepts:['Entry conditions','Multi-step gate','Daily limit check','SL defined before entry']},
+      {id:'1.5',title:'The trading journal — setup and use',sub:'What to record, how to review it, what patterns to find',
+       detail:'<p>One purpose: make your behavior visible to you. Every trade records: entry reason, timeframe, direction, SL/TP levels, outcome, and — critically — <b>emotional state before entry</b> (1–10 scale: confidence, anxiety, FOMO).</p><p>Review weekly. Find patterns: Do losses cluster on Fridays? After wins? At high FOMO scores? The journal converts subjective feelings into objective data that can be acted on.</p>',
+       concepts:['Trade logging','Emotional state tracking','Weekly review','Pattern identification']}
+    ]
+  },
+  { id:'p2', label:'Pillar 2 — Risk Management', cls:'p2',
+    why:'<b>Why second:</b> Profitability is a math problem before it is a strategy problem. The formula <span class="formula">EV = (P_win × Avg_win) − (P_loss × Avg_loss)</span> must be positive for any strategy to work long-term. Without defined position size and RRR, EV is undefined.',
+    lessons:[
+      {id:'2.1',title:'Expected Value (EV) — the math of profitability',sub:'Why win rate alone means nothing — EV is the only number that matters',chart:true,
+       detail:'<p>EV = the average outcome per trade over a large sample. <span class="formula">EV = (Win% × Avg_win) − (Loss% × Avg_loss)</span></p><p><b>Example A:</b> 40% WR, 1:2 RRR, $10 risk. EV = (0.40×$20) − (0.60×$10) = +$2/trade. 100 trades = +$200.</p><p><b>Example B:</b> 60% WR, 1:0.5 RRR, $10 risk. EV = (0.60×$5) − (0.40×$10) = −$1/trade. Losing with a 60% win rate.</p>',
+       concepts:['EV formula','Win rate vs RRR','Sample size thinking','Long-run edge']},
+      {id:'2.2',title:'Position sizing for XAUUSD',sub:'Lot size formula, 1–2% risk rule, calculation for a real account',
+       detail:'<p>The 1–2% rule: risk at most 1–2% of account per trade. $500 account at 1%: max $5 risk per trade.</p><p>XAUUSD lot sizing: <span class="formula">Lots = Risk$ ÷ (SL_pips × $0.10)</span> (0.01 lot = $0.10/pip). Example: $500 × 1% = $5 risk, SL = 50 pips. Lots = $5 ÷ $5 = <b>0.01 lots</b>. Calculate every trade, never by feel.</p>',
+       concepts:['1-2% rule','Lot size formula','XAUUSD pip value','Account-based sizing']},
+      {id:'2.3',title:'Risk-Reward Ratio — minimum 1:2',sub:'Break-even win rate at each RRR — why 1:2 needs only 34% wins',chart:true,
+       detail:'<p>Break-even win rate: <span class="formula">Break-even% = 1 ÷ (1 + RRR)</span></p><p>At 1:1 → 50%. At 1:2 → 33%. At 1:3 → 25%. At 1:4 → 20%.</p><p>Minimum for XAUUSD: <b>1:2</b>. Before every trade: TP distance ÷ SL distance must be ≥ 2. If not, skip the trade regardless of how the setup looks. A good-looking setup at 1:1 is a bad trade mathematically.</p>',
+       concepts:['Break-even formula','Minimum 1:2 RRR','TP:SL pre-calculation','Spread impact']},
+      {id:'2.4',title:'Stop loss discipline — the one unbreakable rule',sub:'Set before entry, never moved against you, never removed',
+       detail:'<p>The rule is total: <b>set SL before entry, never widen it, never remove it.</b></p><p>Widening a stop when price approaches it is the most common account-killing behavior in retail trading. You are redefining your risk at the exact moment your judgment is least reliable — under financial stress with a losing trade open. If the stop is hit, the trade was wrong. That is the system working correctly.</p>',
+       concepts:['Hard stop rule','No stop widening','SL before entry','Trade invalidation logic']},
+      {id:'2.5',title:'Daily loss limits — the circuit breaker',sub:'2 losses = stop trading today. The rule that prevents account wipeouts.',
+       detail:'<p>Pre-set threshold: stop trading when reached, no exceptions. The rule: <b>2 full-risk losses in one session = done for the day.</b> $500 account at 1% = $10 lost.</p><p>Why: losses cluster. A bad day usually reflects compromised judgment or unfavorable conditions your system was not designed for. More trades in that state compound the damage. Come back tomorrow with a clear head.</p>',
+       concepts:['2-loss stop rule','Session discipline','Loss clustering','Emotional reset']}
+    ]
+  },
+  { id:'p3', label:'Pillar 3 — Market Structure', cls:'p3',
+    why:'<b>Why third:</b> Structure is the directional context that makes all strategy meaningful. A bullish Order Block in a downtrend looks identical to one in an uptrend. Without structure, you cannot tell them apart. This pillar defines your bias before a single entry is considered.',
+    lessons:[
+      {id:'3.1',title:'Trend identification — HH/HL, LL/LH, BOS, CHoCH',sub:'The four patterns that define who controls price at any moment',chart:true,
+       detail:'<p><b>Uptrend:</b> Higher Highs (HH) + Higher Lows (HL). Each rally exceeds the last peak. Each pullback holds above the last trough. Only buy.</p><p><b>Downtrend:</b> Lower Lows (LL) + Lower Highs (LH). Every drop deeper, every bounce shorter. Only sell.</p><p><b>BOS:</b> Candle closes beyond a previous swing — trend continuation confirmed. The broken level flips polarity (old resistance becomes new support).</p><p><b>CHoCH:</b> Price forms a LH (cannot exceed last HH), then breaks the last HL. Stop buying. Prepare for shorts.</p>',
+       concepts:['HH/HL uptrend','LL/LH downtrend','BOS continuation','CHoCH warning','Level flip']},
+      {id:'3.2',title:'Key levels — swing points and ranges',sub:'How to identify the exact price levels that structure consistently respects',
+       detail:'<p>Key levels are price points where the market has shown significant reactions: swing highs, swing lows, consolidation extremes. Institutional orders cluster here because that is where resting liquidity sits.</p><p>On XAUUSD: identify the last major swing high and low on D1 — your primary references for the week. Then the same on H4 for session structure. Mark levels <b>before</b> price reaches them, not after. Pre-marking forces a plan-then-execute discipline instead of react-then-regret.</p>',
+       concepts:['Swing highs/lows','Daily key levels','H4 session levels','Round numbers','Pre-marking']},
+      {id:'3.3',title:'Multi-timeframe structure (D1 → H4 → M15)',sub:'The top-down method — how daily bias, 4H structure, and 15M entries align',
+       detail:'<p><b>D1 — Bias:</b> Uptrend or downtrend? This is your directional filter. Only trade this direction.</p><p><b>H4 — Structure:</b> Where is price within the daily trend? Is there a BOS or CHoCH on H4? Which key level is nearest in the direction of D1 bias?</p><p><b>M15 — Entry:</b> Once D1 and H4 align, drop to M15 for the entry trigger — a CHoCH in the direction of higher timeframe bias at the H4 key level.</p><p>All three must align. M15 long means nothing if D1 is bearish. Misalignment = no trade.</p>',
+       concepts:['D1 bias filter','H4 structure','M15 entry trigger','Timeframe alignment','Top-down method']}
+    ]
+  },
+  { id:'p4', label:'Pillar 4 — Strategy (SMC + Fibonacci)', cls:'p4',
+    why:'<b>Why fourth:</b> SMC finds <b>where</b> institutions entered. Fibonacci measures <b>how far</b> price retraces before continuing. Both need the structural context from Pillar 3 — without knowing the trend, an Order Block is just a candle and a Fibonacci level is just a line.',
+    lessons:[
+      {id:'4.1',title:'SMC — Order Blocks',sub:'The last candle before an institutional impulse — the zone institutions defend on return',chart:true,
+       detail:'<p>An Order Block is the <b>last opposing candle before a strong impulsive move</b>. It marks where an institution placed a large position. Because they cannot fill the entire order at once, they leave resting limit orders there — causing price to react when it returns.</p><p><b>Bullish OB:</b> Last bearish (red) candle before a strong bullish impulse that creates a BOS. Buy on return and rejection.</p><p><b>Bearish OB:</b> Last bullish (green) candle before bearish impulse. Short on return. OBs are only valid when aligned with higher timeframe bias.</p>',
+       concepts:['Bullish OB','Bearish OB','Institutional footprint','OB validity rules','Return to OB']},
+      {id:'4.2',title:'SMC — Fair Value Gaps (FVG)',sub:'Three-candle imbalances price is magnetically drawn back to fill',chart:true,
+       detail:'<p>A Fair Value Gap: a three-candle pattern where the wicks of candles 1 and 3 do not overlap — leaving a gap never traded. This imbalance acts as a magnet.</p><p><b>Bullish FVG:</b> C1 high does not touch C3 low. In an uptrend, this gap is a support zone on retracement.</p><p><b>Bearish FVG:</b> C1 low does not touch C3 high. In a downtrend, resistance on the pullback.</p><p>FVGs overlapping Order Blocks create the highest-conviction zones. XAUUSD creates FVGs most at London and NY session opens.</p>',
+       concepts:['Three-candle imbalance','Bullish FVG','Bearish FVG','FVG as magnet','FVG + OB confluence']},
+      {id:'4.3',title:'SMC — Liquidity sweeps',sub:'How smart money hunts retail stop losses before the real move',chart:true,
+       detail:'<p>Retail traders place stops just below swing lows (longs) and above swing highs (shorts). Institutions know this. A sweep briefly pushes price through that level, triggers all those stops, then reverses.</p><p>Signature: a wick pierces the level, the candle closes back inside the range, then a strong impulse follows. On XAUUSD most common at London open (2–5am EST). Entry: sweep wick forms, candle closes back inside the range, enter in reversal direction. Stop beyond the wick.</p>',
+       concepts:['Stop hunt mechanics','Sweep signature','London open sweeps','Close-back entry','Wick rejection']},
+      {id:'4.4',title:'Fibonacci retracement (38.2 / 50 / 61.8 / 78.6)',sub:'Measuring pullback depth — where price is likely to hold within a trend',chart:true,
+       detail:'<p>Draw from swing low to swing high (uptrend). Key levels: 38.2%, 50%, 61.8%, 78.6%.</p><p><b>61.8%</b> (golden ratio) is the most significant. A pullback here that holds is a high-probability continuation. <b>50%</b> is the most common retracement in XAUUSD during trending sessions. <b>78.6%</b> is the last structural defense before the swing low is threatened.</p><p>Use Fibonacci to <b>confirm</b> SMC zones — a 61.8% aligning with an Order Block doubles the zone’s validity.</p>',
+       concepts:['38.2% level','50% level','61.8% golden ratio','78.6% defense','Drawing method']},
+      {id:'4.5',title:'Fibonacci extension (1.272 / 1.618) — profit targets',sub:'Projecting where price reaches after a confirmed entry — where to set TP',chart:true,
+       detail:'<p>Extensions project targets beyond the original move. After entering on a retracement: <b>1.272 = TP1</b>, <b>1.618 = TP2</b>.</p><p>Structure: enter at 61.8% retrace, set TP1 at 1.272 extension. Close 50% at TP1, move stop to break-even, let the remaining 50% (the runner) target 1.618. XAUUSD respects 1.618 extensions consistently on H4 and D1 setups because gold trends with conviction.</p>',
+       concepts:['1.272 first target','1.618 full target','Two-target structure','Partial close','Break-even move']},
+      {id:'4.6',title:'Confluence — SMC zones + Fibonacci overlap',sub:'Why two independently derived levels at the same price creates a high-probability zone',chart:true,
+       detail:'<p>Confluence: two or more independently derived signals agree on the same price zone. A 61.8% Fib aligning with a bullish Order Block is stronger than either signal alone — because they were derived through different methods.</p><p>Highest-probability XAUUSD setup: (1) D1 structural bias in your direction, (2) H4 OB or key level at the zone, (3) Fibonacci 50–61.8% aligning with that zone. Fewer than two confluences = do not trade it.</p>',
+       concepts:['Confluence definition','OB + Fib alignment','Three-confluence rule','Minimum 2 signals','Zone strength']}
+    ]
+  },
+  { id:'p5', label:'Pillar 5 — Tools (Indicators)', cls:'p5',
+    why:'<b>Why last:</b> Indicators are calculated <b>from</b> price — they lag by definition. As a confirmation filter on a fully formed setup from Pillars 3 and 4, they add genuine value. As primary signals (how most beginners use them), they create dependency and late entries.',
+    lessons:[
+      {id:'5.1',title:'200 EMA — the trend filter',sub:'Price above = bias long, price below = bias short. One rule, consistently applied.',chart:true,
+       detail:'<p>The 200 EMA is a trend filter, not an entry signal. Rule: price above D1 200 EMA = only look for longs from SMC + Fib zones. Price below = only shorts. Setups against the 200 EMA direction need significantly stronger confluence to justify.</p><p>Do not use it as: “price touched the EMA — buy.” In a downtrending context, EMA touches are pauses in the sell-off. The EMA has one job: directional bias. It is watched by institutional algorithms on XAUUSD.</p>',
+       concepts:['200 EMA as filter','Bias confirmation','Not an entry signal','Institutional watch']},
+      {id:'5.2',title:'RSI divergence — entry confirmation',sub:'Not overbought/oversold — divergence between price and momentum at key zones',chart:true,
+       detail:'<p>Wrong use: RSI 70 = sell, RSI 30 = buy. Fails in trending markets. Correct use — <b>divergence only:</b></p><p><b>Bearish divergence:</b> Price makes HH, RSI makes LH simultaneously. Momentum weakens while price rises — at an SMC/Fib zone, this confirms a short.</p><p><b>Bullish divergence:</b> Price makes LL, RSI makes HL. Selling pressure weakens — at a support zone, confirms a long.</p><p>Divergence at a random price = noise. Divergence at your OB or Fib level = confirmation.</p>',
+       concepts:['Bearish divergence','Bullish divergence','Not OB/OS signals','Divergence at zones']},
+      {id:'5.3',title:'ATR — volatility-based stop sizing',sub:'XAUUSD moves $15–40/day. ATR ensures your stop survives the noise.',
+       detail:'<p>ATR measures average price movement over a period. XAUUSD D1 ATR typically reads $15–40. Use 14-period ATR on H4.</p><p>Before placing your stop: if ATR is 20 and your stop is only 5 points from entry, it will be hit by random price noise before your thesis plays out. Rule: stop must be at minimum <b>0.5× H4 ATR</b> from entry, placed beyond the structural level. Prevents being stopped out correctly but prematurely on a valid setup.</p>',
+       concepts:['ATR calculation','Stop sizing','Noise vs signal','H4 ATR reference','XAUUSD volatility']},
+      {id:'5.4',title:'Volume — institutional confirmation',sub:'High volume on a breakout is real. Low volume is a trap.',
+       detail:'<p>Volume shows institutional participation. BOS on high volume = large players driving it — likely to follow through. BOS on low volume = suspicious, possible sweep trap.</p><p>Caveat: standard retail chart volume is tick volume (price-tick count), not actual contracts traded. Comex futures provides real volume. Despite this, relative changes are still meaningful — a breakout with 3× average tick volume is genuinely different from one with 0.5×. Use as final sanity check, not primary signal.</p>',
+       concepts:['Volume on breakouts','Low-volume traps','Comex futures volume','Relative tick volume','Sanity check']}
+    ]
+  },
+  { id:'p6', label:'Capstone — Your Complete Trading System', cls:'p6',
+    why:'<b>Why last:</b> A trading plan is only buildable once you have a strategy to plan around. Writing one before completing Pillars 1–5 produces a plan built on incomplete understanding.',
+    lessons:[
+      {id:'6.1',title:'Building your complete XAUUSD trading plan',sub:'Sessions, entry rules, SL/TP, daily limits, weekend protocol — written and enforced',
+       detail:'<p>A trading plan is a written document covering every rule you follow. Written outside trading hours, reviewed monthly, followed without deviation during sessions. Includes: (1) which sessions to trade, (2) exact entry checklist, (3) position sizing formula, (4) SL placement rule, (5) TP levels, (6) daily loss limit, (7) weekly review schedule, (8) losing streak protocol (reduce size, never increase).</p><p>The plan is written by your calm, rational self. During a trade, you follow it — you do not rewrite it.</p>',
+       concepts:['Written plan format','Entry checklist','Session selection','Losing streak protocol','Monthly review']},
+      {id:'6.2',title:'Top-down multi-timeframe workflow',sub:'D1 → H4 → M15 — the exact decision sequence before every single trade',
+       detail:'<p>(1) Open D1: structure bias + 200 EMA position. (2) Open H4: structure alignment + nearest OB/FVG/key level. (3) Draw Fibonacci from last impulse: does 50–61.8% align with H4 zone? (4) Open M15: wait for CHoCH in bias direction at the H4 zone. (5) Check RSI divergence + ATR for stop sizing. (6) Run pre-trade checklist. All conditions pass = enter. One fails = pass the trade.</p>',
+       concepts:['D1 bias','H4 zone','Fib confluence','M15 trigger','Checklist gate']},
+      {id:'6.3',title:'Demo to live — the transition protocol',sub:'Minimum 20 demo trades judged by rule-following, then 0.01 lots live',
+       detail:'<p>Transition is a function of consistency, not profitability. Complete minimum 20 demo trades following every rule. Judge each by whether you followed the rules — not by outcome. A loss from a rule-following trade is a good trade. A win from rule-breaking is a bad trade.</p><p>When demo shows consistent rule-following across 20+ trades: go live at 0.01 lots. Stay at 0.01 until 50 live trades of consistent rule-following. Then size up one increment. First 3 months live: prove you can follow rules.</p>',
+       concepts:['20-trade minimum','Rule-following judge','0.01 lots start','50-trade live check','Gradual sizing']}
+    ]
+  }
+];
+
+// ─── APP LOGIC ────────────────────────────────────────────────────
+const SK = 'xauusd_v3';
+function load() { try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch { return {}; } }
+function save(p) { try { localStorage.setItem(SK, JSON.stringify(p)); } catch {} }
+function allIds() { return CURRICULUM.flatMap(p => p.lessons.map(l => l.id)); }
+function isUnlocked(id, prog) {
+  const idx = allIds().indexOf(id);
+  if (idx === 0) return true;
+  return prog[allIds()[idx - 1]] === true;
+}
+
+function buildUI() {
+  const prog = load();
+  const all = allIds();
+  const doneCount = all.filter(id => prog[id]).length;
+  document.getElementById('s-done').textContent = doneCount;
+  document.getElementById('s-pct').textContent = Math.round(doneCount / all.length * 100) + '%';
+  document.getElementById('pfill').style.width = (doneCount / all.length * 100) + '%';
+  const nextId = all.find(id => !prog[id] && isUnlocked(id, prog));
+  document.getElementById('s-next').textContent = nextId || 'Done!';
+
+  const container = document.getElementById('curriculum');
+  container.innerHTML = '';
+
+  CURRICULUM.forEach(pillar => {
+    const pDone = pillar.lessons.filter(l => prog[l.id]).length;
+    const pTotal = pillar.lessons.length;
+
+    const section = document.createElement('div');
+    section.className = 'pillar ' + pillar.cls;
+    section.innerHTML = `
+      <div class="pillar-header" onclick="togglePillar('${pillar.id}')">
+        <div class="pillar-title">${pillar.label}</div>
+        <div class="pillar-meta">
+          <span class="pillar-progress">${pDone}/${pTotal}</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="why-box" id="why-${pillar.id}" style="display:none">${pillar.why}</div>
+      <div class="lessons" id="ls-${pillar.id}" style="display:none"></div>`;
+
+    const lsDiv = section.querySelector('#ls-' + pillar.id);
+
+    pillar.lessons.forEach(lesson => {
+      const isDone = prog[lesson.id] === true;
+      const unlocked = isUnlocked(lesson.id, prog);
+      const isNext = lesson.id === nextId;
+
+      let badge = '';
+      if (isDone) badge = '<span class="badge badge-done">&#10003; Done</span>';
+      else if (isNext) badge = '<span class="badge badge-next">&#8594; Next</span>';
+      else if (unlocked) badge = '<span class="badge badge-pending">Unlocked</span>';
+      else badge = '<span class="badge badge-locked">Locked</span>';
+
+      const chartTag = lesson.chart ? ' <span style="font-family:var(--mono);font-size:10px;color:var(--gold);background:var(--gold-dim);border:1px solid rgba(201,168,76,.25);padding:1px 5px;border-radius:3px">CHART</span>' : '';
+
+      const actionRow = isDone
+        ? `<div class="action-row"><button class="btn-undo" onclick="undoLesson('${lesson.id}')">Mark incomplete</button></div>`
+        : unlocked
+          ? `<div class="action-row"><button class="btn-complete" onclick="completeLesson('${lesson.id}')">Mark as complete</button></div>`
+          : `<div class="action-row"><span class="locked-msg">Complete the previous lesson to unlock this one.</span></div>`;
+
+      const chartPlaceholder = lesson.chart ? `<div id="cw-${lesson.id.replace('.','_')}"></div>` : '';
+
+      const row = document.createElement('div');
+      row.className = 'lesson' + (isDone ? ' done' : '') + (unlocked ? ' unlocked' : ' locked');
+      row.id = 'lr-' + lesson.id.replace('.', '_');
+      row.innerHTML = `
+        <div class="lesson-top" onclick="${unlocked ? `toggleLesson('${lesson.id}')` : ''}">
+          <span class="lesson-num">${lesson.id}</span>
+          <div class="lesson-body">
+            <div class="lesson-title">${lesson.title}${chartTag}</div>
+            <div class="lesson-sub">${lesson.sub}</div>
+          </div>
+          ${badge}
+        </div>
+        <div class="lesson-detail" id="ld-${lesson.id.replace('.','_')}">
+          ${lesson.detail}
+          ${chartPlaceholder}
+          <div class="concepts">${lesson.concepts.map(c => `<span class="concept-tag">${c}</span>`).join('')}</div>
+          ${actionRow}
+        </div>`;
+      lsDiv.appendChild(row);
+    });
+
+    container.appendChild(section);
+  });
+
+  if (nextId) {
+    const nextPillar = CURRICULUM.find(p => p.lessons.some(l => l.id === nextId));
+    if (nextPillar) { openPillar(nextPillar.id); openLesson(nextId); }
+  }
+}
+
+function togglePillar(id) {
+  const why = document.getElementById('why-' + id);
+  const ls = document.getElementById('ls-' + id);
+  const open = ls.style.display !== 'none';
+  if (open) {
+    why.style.display = 'none'; ls.style.display = 'none';
+    document.querySelectorAll('.pillar').forEach(p => { if (p.querySelector('#why-' + id)) p.classList.remove('open'); });
+  } else { openPillar(id); }
+}
+
+function openPillar(id) {
+  const why = document.getElementById('why-' + id);
+  const ls = document.getElementById('ls-' + id);
+  if (why) why.style.display = 'block';
+  if (ls) ls.style.display = 'flex';
+  document.querySelectorAll('.pillar').forEach(p => { if (p.querySelector('#why-' + id)) p.classList.add('open'); });
+}
+
+function toggleLesson(id) {
+  const key = id.replace('.', '_');
+  const row = document.getElementById('lr-' + key);
+  if (!row) return;
+  const wasOpen = row.classList.contains('open');
+  document.querySelectorAll('.lesson.open').forEach(l => l.classList.remove('open'));
+  if (!wasOpen) { row.classList.add('open'); renderChart(id); }
+}
+
+function openLesson(id) {
+  const key = id.replace('.', '_');
+  const row = document.getElementById('lr-' + key);
+  if (row) { row.classList.add('open'); renderChart(id); }
+}
+
+function renderChart(id) {
+  const key = id.replace('.', '_');
+  const cw = document.getElementById('cw-' + key);
+  if (cw && cw.children.length === 0 && CHARTS[id]) {
+    CHARTS[id](cw);
+  }
+}
+
+function completeLesson(id) { const p = load(); p[id] = true; save(p); buildUI(); }
+
+function undoLesson(id) {
+  const p = load();
+  const all = allIds();
+  const idx = all.indexOf(id);
+  for (let i = idx; i < all.length; i++) delete p[all[i]];
+  save(p); buildUI();
+}
+
+// Reset: clears all known storage keys
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  ['xauusd_curriculum_v1', 'xauusd_curriculum_v2', 'xauusd_v3'].forEach(k => {
+    try { localStorage.removeItem(k); } catch {}
+  });
+  buildUI();
+});
+
+// ─── GLOSSARY ─────────────────────────────────────────────────────
+const GLOSSARY = [{"cat": "Instrument & Basics", "col": "#5b9cf6", "terms": [{"term": "XAUUSD", "def": "The trading symbol for spot gold (XAU) priced in US Dollars (USD). XAU is derived from the Latin word for gold (aurum), with the X prefix indicating a commodity rather than a national currency. XAUUSD is one of the most liquid instruments in global financial markets, traded 24 hours a day, 5 days a week."}, {"term": "Spot Gold", "def": "Gold traded for immediate delivery at the current market price. Distinct from gold futures (which settle on a future date) or gold ETFs (exchange-traded funds). Retail XAUUSD trading through brokers is typically conducted as a CFD (Contract for Difference) — you speculate on price movement without taking physical delivery of gold."}, {"term": "Spread", "def": "The difference between the ask price (the price you pay to buy) and the bid price (the price you receive when selling). The spread is an automatic transaction cost deducted the moment you enter a trade. Example: if bid is $2350.00 and ask is $2350.30, the spread is $0.30. Wider spreads during low-liquidity hours increase transaction costs."}, {"term": "Pip", "def": "The smallest standardized unit of price movement for an instrument. For XAUUSD in the context of this curriculum, 1 pip represents a price change of $0.10. At a position size of 0.01 lots, each pip equates to approximately $0.10 in profit or loss. Note: exact pip value varies by broker platform and account type."}, {"term": "Lot / Lot size", "def": "The standardized unit of trade size in forex and commodities markets. For XAUUSD: 1 standard lot = 100 troy ounces of gold. Common sizes: 1.00 lot (standard), 0.10 lot (mini), 0.01 lot (micro). This curriculum uses 0.01 lots as the minimum position size for live trading to limit risk while learning."}, {"term": "Long position (Going long)", "def": "Buying an asset with the expectation that its price will rise. A long trade on XAUUSD profits when the gold price increases above your entry price. The maximum loss is limited to your stop loss; the potential gain extends to your take profit target."}, {"term": "Short position (Going short)", "def": "Selling an asset with the expectation that its price will fall. A short trade on XAUUSD profits when gold price decreases below your entry price. In retail CFD trading, you can sell an asset you do not own by borrowing it from the broker — this is standard practice, not unusual."}, {"term": "CFD (Contract for Difference)", "def": "A financial contract between a trader and a broker where the difference in price from entry to exit is settled in cash. Most retail XAUUSD trading is done through CFDs — you never own actual gold. The advantage: you can go long or short, use leverage, and trade fractional lot sizes. The cost: spread, overnight swap fees, and leverage risk."}]}, {"cat": "Risk & Money Management", "col": "#e8a03a", "terms": [{"term": "Risk-Reward Ratio (RRR)", "def": "The ratio of potential profit to potential loss on a single trade. Calculated as: RRR = (distance to Take Profit) ÷ (distance to Stop Loss). A 1:2 RRR means you risk 1 unit to potentially gain 2 units. The minimum acceptable RRR in this curriculum is 1:2. A trade with a good-looking setup but a 1:1 RRR is a mathematically bad trade."}, {"term": "Expected Value (EV)", "def": "The average outcome per trade over a statistically significant number of trades. Formula: EV = (Win% × Avg_win) − (Loss% × Avg_loss). A positive EV means the strategy is profitable over a large sample, regardless of individual trade outcomes. EV is the only metric that determines whether a strategy has a genuine edge. Win rate alone does not."}, {"term": "Win rate", "def": "The percentage of trades that close profitably out of all trades taken. Example: 4 wins in 10 trades = 40% win rate. Win rate must always be evaluated alongside RRR using the EV formula. A 40% win rate at 1:2 RRR is profitable. A 60% win rate at 1:0.5 RRR is not. Chasing a high win rate at poor RRR is a slow account drain."}, {"term": "Position sizing", "def": "The process of calculating the correct number of lots to trade based on account size, defined risk percentage, and stop loss distance. Formula from this curriculum: Lots = Risk$ ÷ (SL_pips × pip_value_per_0.01_lot). Prevents any single trade from risking more than the defined percentage of account equity."}, {"term": "Stop Loss (SL)", "def": "A pre-set price level at which your trade automatically closes to cap your loss at a defined amount. The stop loss is set before entry, placed at the price that structurally invalidates your trade thesis (e.g., below a bullish Order Block). The single most important mechanical tool in risk management. Must never be removed or widened once set."}, {"term": "Take Profit (TP)", "def": "A pre-set price level at which your trade automatically closes to lock in your profit. Set based on Fibonacci extension levels (1.272 for TP1, 1.618 for TP2) or structural targets, calculated before entry. Having a pre-set TP prevents greed from keeping you in a trade past your logical target."}, {"term": "Break-even stop", "def": "Moving your stop loss to your exact entry price after a trade has moved sufficiently in your favor (typically after reaching TP1). This eliminates the risk of a loss on the trade while allowing the remaining position to continue running toward TP2. Standard practice: move stop to break-even after closing 50% at TP1."}, {"term": "Daily loss limit", "def": "A pre-defined maximum loss permitted in a single trading session, after which you stop trading for the rest of that day regardless of conditions. This curriculum rule: 2 full-risk losses in one session = platform closed for the day. A circuit breaker that prevents emotional compounding of losses on bad trading days."}, {"term": "Drawdown", "def": "The reduction in account equity from a peak to a subsequent trough, expressed as a dollar amount or percentage. Example: account peaks at $600, drops to $480 — drawdown is $120 (20%). Drawdown is an expected part of any trading system. Managing maximum drawdown through position sizing and daily limits is what separates survivable losing streaks from blown accounts."}, {"term": "1–2% Risk rule", "def": "The principle of risking no more than 1–2% of total account equity on any single trade. On a $500 account: max risk per trade = $5–10. This ensures that a string of losses (which every strategy will produce) cannot catastrophically damage the account. At 2% risk, you would need 50 consecutive full losses to lose your entire account."}]}, {"cat": "Market Structure", "col": "#5b9cf6", "terms": [{"term": "Trend", "def": "The prevailing directional movement of price over a defined timeframe. Price does not move in straight lines — it moves in waves (impulses and corrections). A trend is the net direction of those waves. Identifying the trend on a higher timeframe (D1) before acting on a lower timeframe (M15) is the foundation of all entries in this curriculum."}, {"term": "Uptrend", "def": "A price trend characterized by Higher Highs (HH) and Higher Lows (HL). Each rally exceeds the last peak; each pullback stops above the last trough. The market is in a state of demand exceeding supply. Only long (buy) setups are taken while an uptrend is intact."}, {"term": "Downtrend", "def": "A price trend characterized by Lower Lows (LL) and Lower Highs (LH). Each drop goes lower than the last; each bounce fails to reach the previous peak. Supply is exceeding demand. Only short (sell) setups are taken while a downtrend is intact."}, {"term": "Swing High", "def": "A price peak where the candle high is noticeably higher than the highs of surrounding candles, forming a visible local maximum. Swing highs are the reference points from which retracements are measured and at which Lower Highs (LH) form in a downtrend."}, {"term": "Swing Low", "def": "A price trough where the candle low is noticeably lower than the lows of surrounding candles, forming a visible local minimum. Swing lows are the reference points from which rallies are measured and at which Higher Lows (HL) form in an uptrend."}, {"term": "Higher High (HH)", "def": "A swing high that exceeds the most recent previous swing high. The formation of a new HH confirms that buyers are pushing price to new peaks — uptrend structure is intact. If a new swing high fails to exceed the last HH, a Lower High (LH) has formed, which is the first warning of potential trend weakness."}, {"term": "Higher Low (HL)", "def": "A swing low that is above the most recent previous swing low. Confirms that buyers are defending progressively higher price levels during pullbacks. As long as each HL holds above the last, the uptrend structural floor is rising and the trend remains intact."}, {"term": "Lower Low (LL)", "def": "A swing low that falls below the most recent previous swing low. Confirms that sellers are pushing price to new depths — downtrend structure is intact. The formation of successive LLs is the mechanical definition of a downtrend."}, {"term": "Lower High (LH)", "def": "A swing high that is below the most recent previous swing high. Confirms that sellers are entering at progressively lower levels during bounces, maintaining downward pressure. LHs within a downtrend are short entry zones, not reversal signals."}, {"term": "Break of Structure (BOS)", "def": "When a candlestick closes beyond a previous significant swing point in the direction of the existing trend, confirming that the trend is continuing with conviction. In an uptrend: a candle closes above the last HH. In a downtrend: a candle closes below the last LL. The broken level then flips polarity (see: Level flip)."}, {"term": "Change of Character (CHoCH)", "def": "The first structural signal that the current trend may be reversing. In an uptrend, it occurs in two steps: (1) price fails to make a new HH and instead forms a Lower High (LH), and (2) price then closes below the most recent Higher Low (HL). A CHoCH is a warning to stop trading in the trend direction — not an immediate entry signal in the opposite direction."}, {"term": "Level flip (polarity change)", "def": "When a price level that previously acted as resistance becomes support after being broken (or vice versa). This occurs after a BOS: the broken swing high that was formerly resistance is tested from above on the pullback and now holds as support. The pullback-to-flipped-level and rejection is the standard BOS entry pattern in this curriculum."}, {"term": "Impulse move", "def": "A strong, fast, high-momentum price movement in the direction of the trend, typically driven by institutional order flow. Impulse moves create BOS events, leave Fair Value Gaps, and establish Order Blocks. Identified visually as large-bodied candles moving decisively in one direction, often with minimal wicks."}, {"term": "Retracement / Correction", "def": "A temporary counter-trend price movement within the context of the larger trend, before the trend resumes. Retracements are not reversals — they are the normal pullback phase that creates the HL in an uptrend or LH in a downtrend. Fibonacci levels (38.2%, 50%, 61.8%, 78.6%) are used to identify where the retracement is likely to end."}, {"term": "Key level", "def": "A specific price level with a documented history of significant market reaction — swing highs, swing lows, consolidation highs and lows, or round numbers. Institutional orders cluster at key levels because resting liquidity is concentrated there. Identified on the D1 and H4 timeframes and marked before price reaches them, not after."}, {"term": "Directional bias", "def": "Your pre-defined assessment of the overall trend direction before looking at entry setups. Established top-down: D1 structure determines bias (bullish or bearish). All setups must align with the bias. Entering against your stated bias without a CHoCH is one of the most common causes of losses in trending markets."}]}, {"cat": "Smart Money Concepts (SMC)", "col": "#a78bfa", "terms": [{"term": "Smart Money", "def": "The collective term for large institutional market participants: central banks, commercial banks, hedge funds, and large proprietary trading firms. They move markets through order size. Because they cannot fill an entire large position at one price without moving the market against themselves, they execute orders in stages — leaving traces (Order Blocks, FVGs) that SMC attempts to identify."}, {"term": "Retail trader", "def": "An individual trader accessing markets through a retail broker with a relatively small account. Retail traders make predictable decisions — placing stops just below obvious swing lows, entering breakouts, buying obvious support. These patterns are known to institutional participants and are routinely exploited through liquidity sweeps before the real institutional move begins."}, {"term": "Order Block (OB)", "def": "In SMC terminology, the last opposing candlestick immediately before a strong institutional impulse move. It marks the price zone where an institution placed a significant portion of a large order. Because institutions cannot fill everything at once, resting limit orders remain at that zone — causing price to react when it returns. OBs are only valid when aligned with the higher timeframe directional bias."}, {"term": "Bullish Order Block", "def": "The last bearish (red) candlestick immediately before a strong bullish impulse that causes a Break of Structure. When price pulls back to this zone after the BOS, the institution that placed the original buy order defends it — creating a rejection and a high-probability long entry. Stop loss placed below the OB bottom."}, {"term": "Bearish Order Block", "def": "The last bullish (green) candlestick immediately before a strong bearish impulse that causes a downward Break of Structure. When price rallies back into this zone, the institution defends its short position — creating a rejection and a high-probability short entry. Stop loss placed above the OB top."}, {"term": "Fair Value Gap (FVG)", "def": "A three-candle imbalance pattern where the wick of candle 1 and the wick of candle 3 do not overlap, leaving a price range that was never traded in both directions. Also called an imbalance. Price has a documented tendency to return to FVGs before continuing in the trend direction, as the market seeks to fill the one-sided activity. Bullish FVG: support zone on retracement. Bearish FVG: resistance zone on rally."}, {"term": "Imbalance", "def": "A price range where buying and selling was heavily one-sided during a fast move, leaving orders unfilled on one side of the market. Synonymous with Fair Value Gap. Markets tend to revisit imbalances to allow two-sided price discovery. The FVG (three-candle imbalance) is the most commonly traded form of imbalance in this curriculum."}, {"term": "Liquidity", "def": "In SMC terminology, liquidity refers to clusters of resting orders concentrated at predictable price levels. These include stop loss orders placed by retail traders below obvious swing lows (buy-side liquidity for longs stops) and above obvious swing highs (sell-side liquidity from buy-stops and breakout entries). Institutions move price to these pools to execute large orders efficiently."}, {"term": "Liquidity sweep / Stop hunt", "def": "An engineered price move where institutions push price briefly through a key level to trigger retail stop loss orders and collect the resulting liquidity, then immediately reverse. The candlestick signature: a wick that pierces the level with the candle body closing back inside the range, followed by a strong reversal. The close-back inside the range is the entry trigger."}, {"term": "Confluence", "def": "The alignment of two or more independently derived technical signals at the same price zone. Example: a bullish Order Block at the same level as the 61.8% Fibonacci retracement. Because each signal was derived through a different method and both point to the same price, the agreement is statistically more meaningful than either signal alone. Minimum two confluences required per this curriculum before entering a trade."}]}, {"cat": "Fibonacci", "col": "#c9a84c", "terms": [{"term": "Fibonacci sequence", "def": "A mathematical sequence where each number is the sum of the two preceding ones: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144... The ratios between adjacent numbers in the sequence converge toward 1.618 (the golden ratio). The inverse and derivatives of this ratio (0.618, 0.382, 0.236, 1.272) are used as retracement and extension levels in technical analysis."}, {"term": "Fibonacci retracement", "def": "A tool that measures how far price pulls back within a trend move, using ratios derived from the Fibonacci sequence. Applied by drawing from the swing low to the swing high (uptrend) or swing high to swing low (downtrend). Key levels in this curriculum: 38.2%, 50%, 61.8%, 78.6%. Used to identify high-probability entry zones during corrections, especially when they align with SMC zones."}, {"term": "Fibonacci extension", "def": "A tool that projects price targets beyond the original swing move, using Fibonacci-derived ratios. Key levels in this curriculum: 1.272 (TP1 — close 50% of position) and 1.618 (TP2 — runner target). Applied after entering on a retracement. XAUUSD consistently respects 1.618 extension targets on H4 and D1 setups."}, {"term": "Golden Ratio (61.8%)", "def": "The most significant Fibonacci retracement level. Derived by dividing any Fibonacci number by the next one in the sequence (e.g., 55 ÷ 89 ≈ 0.618). In trading, a pullback to 61.8% that holds and reverses is considered a high-probability continuation setup because it represents a deep enough correction to shake out weak positions while maintaining the structural integrity of the trend."}, {"term": "50% retracement", "def": "The arithmetic midpoint of a price swing. Not a Fibonacci ratio per se, but widely observed as the most common retracement depth in trending markets. For XAUUSD, the 50% level is frequently the depth of pullbacks during strong trending sessions. Often used as the primary entry level when the 61.8% level falls outside a clean SMC zone."}, {"term": "78.6% retracement", "def": "The deepest significant retracement level, derived from the square root of 0.618. Represents the last structural defense of the trend before the swing low (in an uptrend) is directly threatened. A hold and reversal at 78.6% often precedes a strong continuation move because most retail traders have already been shaken out at this depth."}]}, {"cat": "Indicators & Tools", "col": "#8b8f99", "terms": [{"term": "Indicator (lagging)", "def": "A mathematical calculation derived from past price data, plotted as a line or value on a chart. Because indicators are built from historical price, they lag — they confirm what has already happened, not what will happen next. In this curriculum, all indicators are used as confirmation tools added last, after structure and SMC zones have already identified the setup. Using indicators as primary entry signals is the most common beginner mistake."}, {"term": "Exponential Moving Average (EMA)", "def": "A type of moving average that gives progressively greater weight to more recent price data using an exponential multiplier. More responsive to recent price changes than a Simple Moving Average (SMA). The weighting decreases exponentially with each older period, meaning recent prices have the most influence on the EMA value."}, {"term": "200 EMA", "def": "The 200-period Exponential Moving Average. On the D1 chart, it smooths approximately 200 trading days of price history into a single line. Used exclusively as a directional bias filter in this curriculum: price above the D1 200 EMA = bullish bias (only look for longs). Price below = bearish bias (only look for shorts). Not used as an entry signal."}, {"term": "RSI (Relative Strength Index)", "def": "A momentum oscillator developed by J. Welles Wilder Jr. (1978) that measures the speed and magnitude of recent price changes on a scale of 0 to 100. Traditionally: readings above 70 indicate overbought conditions; below 30 indicate oversold. In this curriculum, overbought/oversold readings are not used as signals. RSI is used exclusively for divergence detection at pre-identified SMC or Fibonacci zones."}, {"term": "RSI divergence", "def": "A discrepancy between the direction of price and the direction of RSI momentum at the same time. Bearish divergence: price makes a Higher High while RSI makes a Lower High — momentum weakening despite rising price. Bullish divergence: price makes a Lower Low while RSI makes a Higher Low — selling pressure weakening despite falling price. Only meaningful at pre-identified zones; at random price levels it is noise."}, {"term": "ATR (Average True Range)", "def": "A volatility indicator developed by J. Welles Wilder Jr. (1978) that measures the average range of price movement over a set number of periods. True Range accounts for overnight gaps by measuring the largest of: current high minus current low, current high minus previous close, or previous close minus current low. For XAUUSD on D1, ATR typically reads $15–40. Used in this curriculum to size stop losses: minimum stop distance = 0.5 × H4 ATR from entry."}, {"term": "Volume", "def": "The number of units or contracts traded in a given period. High volume on a breakout indicates genuine institutional participation and suggests the move is more likely to follow through. Low volume on a breakout is suspicious — potentially a liquidity sweep trap. For XAUUSD, real volume data comes from the CME/Comex futures market."}, {"term": "Tick volume", "def": "The number of price-tick changes (individual price movements) in a given period, used as a proxy for real volume on retail forex/CFD charts. Not the actual number of contracts traded. Relative changes in tick volume are still informative — a breakout candle with 3× average tick volume is meaningfully different from one with 0.5× average — but absolute tick volume numbers cannot be compared to Comex contract volume."}]}, {"cat": "Sessions & Timeframes", "col": "#3dba7e", "terms": [{"term": "Timeframe", "def": "The time period each individual candlestick on a chart represents. Common timeframes used in this curriculum: D1 (Daily), H4 (4-Hour), M15 (15-Minute). Higher timeframes display broader structure and trend; lower timeframes provide entry precision. Each timeframe is a layer in top-down analysis — not independent systems."}, {"term": "D1 (Daily timeframe)", "def": "Each candlestick represents one full trading day. The D1 is used in this curriculum to establish the primary directional bias (is the overall trend bullish or bearish?) and to identify major swing points, key levels, and the position of the 200 EMA. D1 analysis is always the first step before any trade."}, {"term": "H4 (4-Hour timeframe)", "def": "Each candlestick represents four hours of price action. The H4 is used to identify intermediate structure within the D1 trend: Order Blocks, Fair Value Gaps, key levels, and BOS/CHoCH events that confirm alignment with the daily bias. The H4 provides the specific zone where the M15 entry will be taken."}, {"term": "M15 (15-Minute timeframe)", "def": "Each candlestick represents 15 minutes of price action. The M15 is the entry timeframe in this curriculum. Once D1 and H4 both point in the same direction and price is at an H4 key zone, the M15 CHoCH (Change of Character) in the direction of the higher timeframe bias provides the precise entry trigger."}, {"term": "Top-down analysis", "def": "The method of analyzing price action by starting with the highest timeframe to establish context and bias, then progressively moving to lower timeframes for entry precision. In this curriculum: D1 (establish bias) → H4 (find the entry zone) → M15 (wait for the entry trigger). Working bottom-up (M15 first) produces entries without directional context and is one of the most common structural errors in retail trading."}, {"term": "London session", "def": "The trading session centered on the London financial market, active approximately 8:00 AM to 5:00 PM London time (3:00 AM to 12:00 PM EST). The London session is the most liquid session for XAUUSD. Institutional desks are most active at the London open, making it the most common time for liquidity sweeps, Order Block rejections, and the initiation of the day’s primary directional move."}, {"term": "New York (NY) session", "def": "The trading session centered on the New York financial market, active approximately 8:00 AM to 5:00 PM EST. The London–New York overlap (8:00 AM to 12:00 PM EST) is the highest-volume period of the trading day for most instruments including XAUUSD. Major news events (CPI, NFP, Fed announcements) during the NY session can create significant volatility and widen spreads."}, {"term": "Asian session", "def": "The trading session centered on Asian markets (Tokyo, Sydney, Singapore), typically active from approximately 6:00 PM to 3:00 AM EST. Generally produces narrower price ranges and lower volume for XAUUSD. Often used by institutions to accumulate liquidity — allowing retail stop orders to build up above and below recent highs and lows — which are then swept during the subsequent London open."}]}, {"cat": "Trading Psychology", "col": "#f08080", "terms": [{"term": "Revenge trading", "def": "Entering a new trade immediately after a loss with the primary motivation of recovering the lost money, rather than because a valid, rules-conforming setup has appeared. The trade is driven by the emotional need to undo the loss, not by analysis. Revenge trades almost always violate at least one rule (RRR, checklist, daily limit) and typically produce a second loss that is larger than the first."}, {"term": "Overtrading", "def": "Taking more trades than your strategy and statistical edge justify. Caused by boredom, the compulsion to ‘make up’ losses, inability to tolerate doing nothing, or the belief that more activity equals more opportunity. In a rules-based system, not taking an unqualified trade is a correct decision, not a missed opportunity. Quality of setups always outweighs quantity of trades."}, {"term": "FOMO (Fear of Missing Out)", "def": "The anxiety produced by watching price move without you, leading to impulsive entries that chase price after the optimal entry has already passed. FOMO entries typically occur at the worst possible point in a move — buying the high of a rally or selling the low of a drop. The cure is a strict pre-trade checklist: if the setup conditions are not met at your defined zone, no trade."}, {"term": "Loss aversion", "def": "A cognitive bias documented by behavioral economists Kahneman and Tversky (1979) showing that the psychological pain of a financial loss is approximately twice as intense as the pleasure from an equivalent gain. In trading, this manifests as: holding losing trades too long (to avoid the pain of realizing the loss) and cutting winning trades too early (to secure the gain before it disappears). The mechanical solution is a pre-set stop loss and take profit that are not moved during the trade."}, {"term": "Recency bias", "def": "The tendency to give disproportionate weight to the most recent events when forming expectations about the future. In trading: concluding the strategy is broken after a short losing streak, or concluding it is infallible after a short winning streak. Both misread normal statistical variance (which every strategy produces) as a meaningful change in the strategy’s edge. Evaluated correctly over a minimum 20–50 trade sample."}, {"term": "Confirmation bias", "def": "The tendency to seek, interpret, and remember information that confirms a pre-existing belief, while dismissing contradictory evidence. In trading: after deciding gold will rise, noticing only bullish signals and ignoring bearish ones on the same chart. Prevented by establishing directional bias through a fixed, sequential, rules-based process before looking at the chart — not forming a view first and then finding evidence to support it."}, {"term": "Rules-based trading", "def": "A trading approach where every decision — entry, exit, position size, daily limit — is governed by pre-written rules followed consistently regardless of how you feel in the moment. The key advantage: rules-based decisions can be backtested across historical data to measure whether a genuine edge exists. Gut feel cannot be backtested. Rules are reviewed periodically using objective performance data, never changed impulsively during or after trades."}, {"term": "Discretionary trading", "def": "A trading approach where each decision is made in the moment based on judgment, intuition, or pattern recognition. Not inherently wrong — experienced traders with deep market knowledge can trade discretionarily. However, for developing traders, it is indistinguishable from gut-feel trading and cannot be objectively evaluated, measured, or improved. This curriculum teaches a rules-based foundation first."}, {"term": "Pre-trade checklist", "def": "A written, sequential list of specific conditions that must ALL be true before any trade entry is permitted. If even one condition fails, no trade is taken. Functions as a mechanical gate between identifying a potential setup and executing an order. Eliminates impulse entries by forcing conscious, step-by-step evaluation rather than instant pattern-reaction. The checklist is written outside trading hours by your calm, rational self."}, {"term": "Trading journal", "def": "A systematic record of every trade and the context around it: entry reason (which rule triggered), timeframe, direction, stop loss, take profit, outcome, and — critically — emotional state before entry (1–10 self-assessment score for confidence, anxiety, and FOMO). Reviewed weekly to identify behavioral patterns correlated with losses and wins. Converts subjective trading experience into objective, measurable data that can be acted on."}]}];
+
+function buildGlossary() {
+  const wrap = document.getElementById('glossary');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+
+  const total = GLOSSARY.reduce((a, c) => a + c.terms.length, 0);
+
+  const section = document.createElement('div');
+  section.className = 'gloss-section';
+
+  section.innerHTML = `
+    <div class="gloss-header" id="gloss-hdr">
+      <div class="gloss-header-left">
+        <span class="gloss-title">&#128218; Definition of Terms</span>
+        <span class="gloss-count">${total} terms across 8 categories</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="gloss-body" id="gloss-body">
+      <div class="gsearch-wrap">
+        <input class="gsearch" id="gsearch" type="text" placeholder="Search terms e.g. Order Block, RSI, drawdown..." autocomplete="off" spellcheck="false">
+        <span class="gsearch-count" id="gsearch-count">${total} terms</span>
+      </div>
+      <div id="gterms-list"></div>
+      <div class="gno-results" id="gno-results">No terms match your search.</div>
+    </div>`;
+
+  wrap.appendChild(section);
+
+  // Toggle open/close
+  document.getElementById('gloss-hdr').addEventListener('click', () => {
+    const body = document.getElementById('gloss-body');
+    const hdr = document.getElementById('gloss-hdr');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    hdr.querySelector('.chevron').style.transform = isOpen ? '' : 'rotate(180deg)';
+  });
+
+  // Build term rows
+  const list = document.getElementById('gterms-list');
+  GLOSSARY.forEach(cat => {
+    const block = document.createElement('div');
+    block.className = 'gcat-block';
+    block.dataset.cat = cat.cat;
+
+    const lbl = document.createElement('div');
+    lbl.className = 'gcat-label';
+    lbl.style.color = cat.col;
+    lbl.textContent = cat.cat;
+    block.appendChild(lbl);
+
+    cat.terms.forEach(t => {
+      const row = document.createElement('div');
+      row.className = 'gterm-row';
+      row.dataset.term = t.term.toLowerCase();
+      row.dataset.def = t.def.toLowerCase();
+      row.innerHTML = `
+        <div class="gterm-top">
+          <span class="gterm-name">${t.term}</span>
+          <svg class="gterm-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="gterm-def">${t.def}</div>`;
+      row.querySelector('.gterm-top').addEventListener('click', () => {
+        const wasOpen = row.classList.contains('open');
+        row.classList.toggle('open', !wasOpen);
+      });
+      block.appendChild(row);
+    });
+
+    list.appendChild(block);
+  });
+
+  // Search
+  document.getElementById('gsearch').addEventListener('input', function() {
+    const q = this.value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('.gterm-row').forEach(r => {
+      const match = !q || r.dataset.term.includes(q) || r.dataset.def.includes(q);
+      r.classList.toggle('hidden', !match);
+      if (match) visible++;
+    });
+    document.querySelectorAll('.gcat-block').forEach(b => {
+      const anyVisible = b.querySelectorAll('.gterm-row:not(.hidden)').length > 0;
+      b.style.display = anyVisible ? '' : 'none';
+    });
+    document.getElementById('gsearch-count').textContent = visible + ' term' + (visible !== 1 ? 's' : '');
+    document.getElementById('gno-results').style.display = visible === 0 ? 'block' : 'none';
+  });
+}
+
+buildGlossary();
+buildUI();
+</script>
+</body>
+</html>
